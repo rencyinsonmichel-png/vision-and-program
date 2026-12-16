@@ -3,221 +3,457 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Site d'information de Rency Inson Michel : biographie, programme, actualités, galerie et vidéos.">
-  <title>Rency Inson Michel | Vision et Programme</title>
+  <meta name="description" content="Site officiel de présentation de Rency Inson Michel, candidat à la députation de la circonscription de Grande-Rivière-du-Nord.">
+  <meta name="theme-color" content="#092b62">
+  <title>Rency Inson Michel | Grande-Rivière-du-Nord</title>
   <style>
     :root {
-      --blue: #123b78;
-      --blue-dark: #082653;
+      --blue: #092b62;
+      --blue-2: #12458d;
       --red: #d62839;
-      --red-dark: #a81727;
-      --white: #ffffff;
-      --light: #f3f6fb;
-      --text: #202938;
+      --ink: #172033;
+      --muted: #667085;
+      --paper: #f5f7fb;
+      --white: #fff;
+      --line: #e5eaf2;
+      --shadow: 0 18px 45px rgba(9, 43, 98, .10);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      line-height: 1.6;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
       background: var(--white);
+      line-height: 1.6;
     }
+    a { color: inherit; text-decoration: none; }
+    .topline { height: 7px; background: linear-gradient(90deg, var(--blue) 0 50%, var(--red) 50% 100%); }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
     header {
-      color: var(--white);
-      background: linear-gradient(115deg, var(--blue-dark), var(--blue) 65%, var(--red));
-      padding: 30px 6%;
-    }
-    .brand { max-width: 1100px; margin: auto; }
-    .brand h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.5rem); }
-    .brand p { margin: 5px 0 0; }
-    nav {
       position: sticky; top: 0; z-index: 10;
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px;
-      padding: 13px 4%; background: var(--blue-dark);
-      border-bottom: 4px solid var(--red);
+      background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
-    nav a { color: var(--white); text-decoration: none; font-weight: 700; }
-    nav a:hover, nav a:focus { color: #ffd9de; text-decoration: underline; }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; color: var(--blue); letter-spacing: -.03em; }
+    .mark {
+      width: 42px; height: 42px; display: grid; place-items: center; color: white;
+      border-radius: 12px; font-weight: 900; background: linear-gradient(140deg, var(--blue) 0 55%, var(--red) 55%);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .12em; font-weight: 700; }
+    nav { display: flex; gap: 24px; align-items: center; font-size: 14px; font-weight: 650; }
+    nav a:hover { color: var(--red); }
+    .nav-cta, .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      border: 0; border-radius: 999px; padding: 12px 20px; font-weight: 750;
+      background: var(--red); color: white; cursor: pointer;
+    }
     .hero {
-      padding: 75px 6%; text-align: center; color: var(--white);
-      background: linear-gradient(135deg, rgba(8,38,83,.96), rgba(18,59,120,.91)),
-                  repeating-linear-gradient(45deg, #123b78, #123b78 12px, #173f7a 12px, #173f7a 24px);
+      color: white; overflow: hidden; position: relative;
+      background: radial-gradient(circle at 82% 20%, rgba(255,255,255,.13), transparent 25%),
+                  linear-gradient(115deg, #071f49, var(--blue) 58%, #123d7a);
     }
-    .hero h2 { max-width: 850px; margin: 0 auto 15px; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.15; }
-    .hero p { max-width: 720px; margin: 0 auto 25px; font-size: 1.1rem; }
-    .button {
-      display: inline-block; padding: 11px 19px; border: 0; border-radius: 6px;
-      background: var(--red); color: var(--white); font-weight: 700;
-      text-decoration: none; cursor: pointer;
+    .hero::after {
+      content: ""; position: absolute; width: 420px; height: 420px; border: 70px solid rgba(214,40,57,.35);
+      border-radius: 50%; right: -180px; bottom: -240px;
     }
-    .button:hover { background: var(--red-dark); }
-    main { max-width: 1100px; margin: auto; padding: 0 20px; }
-    section { padding: 48px 0; scroll-margin-top: 75px; }
-    section h2 { color: var(--blue); margin: 0 0 16px; font-size: 1.8rem; }
-    section h2::after { content: ""; display: block; width: 65px; height: 4px; margin-top: 8px; background: var(--red); }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-    .card { padding: 22px; background: var(--light); border-top: 4px solid var(--red); border-radius: 8px; }
-    .card h3 { color: var(--blue); margin-top: 0; }
-    .notice { padding: 14px 16px; background: #fff2f3; border-left: 4px solid var(--red); border-radius: 5px; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .gallery img { width: 100%; height: 190px; object-fit: cover; border-radius: 7px; border: 2px solid var(--blue); }
-    input, textarea {
-      display: block; width: 100%; max-width: 650px; margin: 9px 0 14px;
-      padding: 12px; border: 1px solid #b8c4d6; border-radius: 6px; font: inherit;
+    .hero-grid { min-height: 550px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; padding-top: 70px; padding-bottom: 70px; position: relative; z-index: 1; }
+    .eyebrow { color: #ffb9c0; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 800; }
+    h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.02; letter-spacing: -.055em; margin: 18px 0; }
+    .hero p { color: #e2eaf7; font-size: 18px; max-width: 620px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .button.secondary { color: white; background: transparent; border: 1px solid rgba(255,255,255,.5); }
+    .portrait {
+      min-height: 365px; display: grid; place-items: center; padding: 28px;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
+      box-shadow: 0 25px 70px rgba(0,0,0,.16);
     }
-    textarea { min-height: 110px; }
-    .video { position: relative; width: 100%; max-width: 760px; aspect-ratio: 16 / 9; margin: 18px 0; }
-    .video iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; }
-    footer { padding: 25px 6%; text-align: center; color: var(--white); background: var(--blue-dark); border-top: 5px solid var(--red); }
-    footer p { margin: 4px; }
-    @media (max-width: 600px) {
-      nav { gap: 9px 14px; }
-      .hero { padding: 55px 20px; }
+    .portrait-inner {
+      width: min(100%, 300px); aspect-ratio: 4/5; border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      background: linear-gradient(160deg, #e8eef8, #cbd8ea); color: var(--blue); padding: 25px;
+      border: 5px solid rgba(255,255,255,.8);
+    }
+    .portrait-inner strong { font-size: 24px; line-height: 1.15; }
+    .portrait-inner span { margin-top: 12px; font-size: 12px; color: #536783; }
+    .portrait-inner .silhouette { font-size: 76px; margin-bottom: 12px; opacity: .7; }
+    section { padding: 82px 0; }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .kicker { color: var(--red); text-transform: uppercase; font-size: 12px; font-weight: 850; letter-spacing: .14em; }
+    h2 { color: var(--blue); font-size: clamp(30px, 4vw, 43px); line-height: 1.12; letter-spacing: -.04em; margin: 10px 0 14px; }
+    .lead { color: var(--muted); font-size: 17px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: start; }
+    .info-card { padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; }
+    .info-card h3 { color: var(--blue); margin-top: 0; }
+    .info-card p { color: var(--muted); margin-bottom: 0; }
+    .pillars { background: var(--paper); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 25px; box-shadow: 0 8px 24px rgba(9,43,98,.04); }
+    .card .number { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: #eaf0fa; color: var(--blue); font-weight: 900; }
+    .card h3 { color: var(--blue); margin: 17px 0 8px; }
+    .card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .updates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .update { padding: 24px; border-left: 4px solid var(--red); background: white; border-radius: 0 16px 16px 0; box-shadow: var(--shadow); }
+    .update small { color: var(--red); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .update h3 { color: var(--blue); margin: 8px 0; }
+    .update p { color: var(--muted); margin: 0; }
+    .contact { background: var(--blue); color: white; }
+    .contact h2 { color: white; }
+    .contact .lead { color: #d8e3f4; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 34px; border: 1px solid rgba(255,255,255,.2); border-radius: 22px; background: rgba(255,255,255,.07); }
+    .contact-box p { color: #d8e3f4; margin-bottom: 0; }
+    footer { background: #061a3b; color: #c8d4e7; padding: 25px 0; font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .disclaimer { color: #8192ad; font-size: 11px; margin-top: 8px; }
+
+    .media-section { background: var(--paper); }
+    .feature-panel {
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 26px; box-shadow: var(--shadow);
+    }
+    .field-label { display: block; color: var(--blue); font-weight: 750; margin: 14px 0 7px; }
+    .field-input, .field-textarea {
+      width: 100%; border: 1px solid #cfd8e6; border-radius: 12px;
+      padding: 12px 14px; font: inherit; background: white; color: var(--ink);
+    }
+    .field-textarea { min-height: 95px; resize: vertical; }
+    .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .button.blue { background: var(--blue); }
+    .hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+    .gallery-grid, .video-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px;
+    }
+    .gallery-item, .video-item {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: white;
+    }
+    .gallery-item img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .gallery-item p, .video-item p { padding: 10px 14px; margin: 0; color: var(--muted); font-size: 13px; }
+    .video-frame { width: 100%; aspect-ratio: 16/9; border: 0; display: block; }
+    .chat-box { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: white; }
+    .chat-status { padding: 12px 16px; background: #fff2f3; color: #8b1e2b; font-size: 13px; }
+    .chat-messages { min-height: 180px; max-height: 320px; overflow-y: auto; padding: 16px; }
+    .chat-message { padding: 10px 12px; margin: 8px 0; background: #eef3fb; border-radius: 12px; overflow-wrap: anywhere; }
+    .chat-message strong { color: var(--blue); }
+    .donation-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .donation-card { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: white; }
+    .donation-card h3 { color: var(--blue); margin-top: 0; }
+    @media (max-width: 800px) {
+      .gallery-grid, .video-grid, .donation-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 800px) {
+      .nav { padding: 14px 0; align-items: flex-start; flex-direction: column; gap: 12px; }
+      nav { width: 100%; overflow-x: auto; gap: 18px; padding-bottom: 5px; }
+      .nav-cta { display: none; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 32px; min-height: auto; }
+      .portrait { min-height: 300px; }
+      .cards { grid-template-columns: 1fr; }
+      .updates { grid-template-columns: 1fr; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
 <body>
+  <div class="topline"></div>
   <header>
-    <div class="brand">
-      <h1>Rency Inson Michel</h1>
-      <p>Vision, programme et informations publiques</p>
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" aria-label="Accueil">
+        <span class="mark">RM</span>
+        <span>RENCY INSON MICHEL<small>GRANDE-RIVIÈRE-DU-NORD</small></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#biographie">Biographie</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#actualites">Actualités</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#videos">Vidéos</a>
+        <a href="#chat">Chat</a>
+        <a href="#dons">Dons</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Informations</a>
     </div>
   </header>
 
-  <nav aria-label="Navigation principale">
-    <a href="#accueil">Accueil</a>
-    <a href="#biographie">Biographie</a>
-    <a href="#programme">Programme</a>
-    <a href="#actualites">Actualités</a>
-    <a href="#galerie">Galerie</a>
-    <a href="#videos">Vidéos</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <div class="hero" id="accueil">
-    <h2>Bienvenue sur l’espace d’information</h2>
-    <p>Consultez les informations publiques, la biographie, les propositions et les activités de Rency Inson Michel.</p>
-    <a class="button" href="#programme">Consulter le programme</a>
-  </div>
-
   <main>
-    <section id="biographie">
-      <h2>Biographie</h2>
-      <p>Cette rubrique présentera le parcours de Rency Inson Michel. Les informations biographiques seront ajoutées après vérification.</p>
+    <section class="hero" id="accueil">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Présentation officielle</div>
+          <h1>Rency Inson<br>Michel</h1>
+          <p>Candidat à la députation de la circonscription de Grande-Rivière-du-Nord.</p>
+          <div class="hero-actions">
+            <a class="button" href="#biographie">Découvrir son parcours</a>
+            <a class="button secondary" href="#engagements">Consulter les engagements</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <div class="portrait-inner">
+            <div class="silhouette" aria-hidden="true">◉</div>
+            <strong>Photographie officielle</strong>
+            <span>Remplacer cet espace par le portrait du candidat</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="programme">
-      <h2>Programme et propositions</h2>
-      <p>Cette section est destinée à présenter clairement les propositions et les informations du programme.</p>
-      <div class="cards">
-        <article class="card">
-          <h3>Éducation</h3>
-          <p>Informations et propositions relatives à l’éducation.</p>
-        </article>
-        <article class="card">
-          <h3>Développement local</h3>
-          <p>Informations sur les projets et initiatives de développement local.</p>
-        </article>
-        <article class="card">
-          <h3>Services publics</h3>
-          <p>Informations concernant les services et les besoins de la population.</p>
-        </article>
+    <section id="biographie">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">À propos</div>
+          <h2>Biographie et parcours</h2>
+          <p class="lead">Cette rubrique présentera les informations vérifiées concernant le parcours personnel, la formation et l'expérience publique de Rency Inson Michel.</p>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p>Bienvenue sur le site officiel de présentation de Rency Inson Michel, candidat à la députation de Grande-Rivière-du-Nord. Cet espace a pour vocation de réunir des informations publiques sur son parcours, ses activités et ses prises de position.</p>
+            <p>La biographie détaillée sera ajoutée après validation des informations par le candidat.</p>
+          </div>
+          <div class="info-card">
+            <h3>Informations à compléter</h3>
+            <p>Formation, expériences professionnelles, responsabilités exercées, réalisations documentées et autres éléments biographiques confirmés.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars" id="engagements">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Priorités publiques</div>
+          <h2>Axes de travail et propositions</h2>
+          <p class="lead">Les axes ci-dessous sont des espaces de présentation à compléter avec les propositions officielles du candidat.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="number">01</div>
+            <h3>Développement local</h3>
+            <p>Insérer ici les propositions documentées relatives aux infrastructures, aux services et au développement de la circonscription.</p>
+          </article>
+          <article class="card">
+            <div class="number">02</div>
+            <h3>Éducation et jeunesse</h3>
+            <p>Présenter ici les mesures et initiatives proposées dans les domaines de l'éducation, de la formation et de la jeunesse.</p>
+          </article>
+          <article class="card">
+            <div class="number">03</div>
+            <h3>Vie publique et transparence</h3>
+            <p>Décrire ici les engagements vérifiables concernant la représentation, la consultation citoyenne et la transparence.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="actualites">
-      <h2>Actualités</h2>
-      <p>Les nouvelles et annonces publiques seront publiées dans cette rubrique.</p>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Publications</div>
+          <h2>Actualités et communiqués</h2>
+          <p class="lead">Les annonces, communiqués et comptes rendus publics seront publiés dans cet espace.</p>
+        </div>
+        <div class="updates">
+          <article class="update">
+            <small>À publier</small>
+            <h3>Premier communiqué</h3>
+            <p>Remplacer ce texte par un communiqué officiel, daté et validé avant publication.</p>
+          </article>
+          <article class="update">
+            <small>À publier</small>
+            <h3>Activités publiques</h3>
+            <p>Ajouter ici les informations vérifiées sur les rencontres et activités publiques du candidat.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="galerie">
-      <h2>Galerie photos</h2>
-      <p class="notice">Aperçu local uniquement : les photos choisies ici ne sont pas encore publiées en ligne et ne sont pas visibles par les autres visiteurs.</p>
-      <label for="photoInput">Choisir des photos depuis cet appareil</label>
-      <input type="file" id="photoInput" accept="image/*" multiple>
-      <div class="gallery" id="gallery"></div>
+
+    <section class="media-section" id="galerie">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Photographies</div>
+          <h2>Galerie photos</h2>
+          <p class="lead">Ajoutez des photos depuis votre ordinateur pour les afficher dans cette galerie.</p>
+        </div>
+        <div class="feature-panel">
+          <label class="field-label" for="photoFiles">Choisir des photos sur l’ordinateur</label>
+          <input class="field-input" id="photoFiles" type="file" accept="image/*" multiple>
+          <p class="hint">Aperçu local : les photos ajoutées ici apparaissent dans ce navigateur. Pour les rendre visibles à tous les visiteurs, il faudra les enregistrer dans un espace de stockage en ligne.</p>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </div>
     </section>
 
     <section id="videos">
-      <h2>Vidéos YouTube</h2>
-      <p>Collez un lien YouTube pour afficher une vidéo dans cette page. L’ajout est temporaire dans cette version.</p>
-      <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="Lien YouTube">
-      <button class="button" type="button" id="addVideo">Afficher la vidéo</button>
-      <div id="videoList"></div>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Vidéos</div>
+          <h2>Vidéos YouTube</h2>
+          <p class="lead">Ajoutez les liens des vidéos YouTube à présenter sur le site.</p>
+        </div>
+        <div class="feature-panel">
+          <label class="field-label" for="youtubeUrl">Lien YouTube</label>
+          <input class="field-input" id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+          <div class="action-row">
+            <button class="button blue" id="addVideo" type="button">Ajouter la vidéo</button>
+          </div>
+          <p class="hint">Les vidéos ajoutées sont affichées dans cette page. Pour conserver la liste pour tous les visiteurs, il faudra ensuite la connecter à une base de données.</p>
+          <div class="video-grid" id="videoGrid"></div>
+        </div>
+      </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Les coordonnées officielles seront ajoutées après vérification.</p>
-      <form id="contactForm">
-        <label for="name">Nom</label>
-        <input id="name" name="name" required>
-        <label for="email">Adresse e-mail</label>
-        <input id="email" name="email" type="email" required>
-        <label for="message">Message</label>
-        <textarea id="message" name="message" required></textarea>
-        <button class="button" type="submit">Préparer le message</button>
-      </form>
-      <p id="contactResult" role="status"></p>
-      <p class="notice">Ce formulaire est une démonstration : il ne transmet pas encore les messages. Une connexion à un service serveur sera nécessaire.</p>
+    <section class="media-section" id="chat">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Échanges et questions</div>
+          <h2>Chat / espace de discussion</h2>
+          <p class="lead">Un espace de démonstration pour écrire un nom et poser une question.</p>
+        </div>
+        <div class="feature-panel">
+          <div class="chat-box">
+            <div class="chat-status">Version de démonstration : les messages sont visibles uniquement dans ce navigateur et ne sont pas partagés avec les autres visiteurs.</div>
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+              <p class="hint">Aucun message pour le moment. Vous pouvez écrire le premier message ci-dessous.</p>
+            </div>
+          </div>
+          <form id="chatForm">
+            <label class="field-label" for="chatName">Votre nom</label>
+            <input class="field-input" id="chatName" maxlength="50" required placeholder="Votre nom">
+            <label class="field-label" for="chatText">Votre question ou message</label>
+            <textarea class="field-textarea" id="chatText" maxlength="1000" required placeholder="Écrivez votre message..."></textarea>
+            <div class="action-row">
+              <button class="button" type="submit">Envoyer le message</button>
+            </div>
+          </form>
+          <p class="hint">Pour un chat public en temps réel, il faudra connecter Supabase et configurer les règles de sécurité et de modération. Cette maquette n’envoie aucun message sur Internet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dons">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Informations de contribution</div>
+          <h2>Dons — Natcash et MonCash</h2>
+          <p class="lead">Espace réservé aux informations vérifiées sur les modalités de contribution.</p>
+        </div>
+        <div class="donation-grid">
+          <article class="donation-card">
+            <h3>Natcash</h3>
+            <p>Les informations officielles de paiement seront ajoutées après vérification et autorisation.</p>
+            <p class="hint">Coordonnées non renseignées — aucun paiement n’est collecté depuis cette page.</p>
+          </article>
+          <article class="donation-card">
+            <h3>MonCash</h3>
+            <p>Les informations officielles de paiement seront ajoutées après vérification et autorisation.</p>
+            <p class="hint">Coordonnées non renseignées — aucun paiement n’est collecté depuis cette page.</p>
+          </article>
+        </div>
+        <p class="hint">Avant d’accepter des contributions à une candidature politique, vérifiez les règles haïtiennes applicables au financement politique ainsi que les conditions de Natcash et MonCash. N’ajoutez que des coordonnées autorisées et confirmées.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <div class="kicker">Contact officiel</div>
+            <h2>Rester informé</h2>
+            <p>Les coordonnées officielles et les liens vers les plateformes publiques seront ajoutés après validation.</p>
+          </div>
+          <a class="button" href="mailto:contact@example.com">Adresse e-mail à configurer</a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 Rency Inson Michel — Site d’information</p>
-    <p>Design bleu, rouge et blanc</p>
+    <div class="wrap footer-inner">
+      <div>© <span id="year"></span> Rency Inson Michel — Grande-Rivière-du-Nord</div>
+      <div>Site de présentation et d'information publique</div>
+    </div>
+    <div class="wrap disclaimer">Les textes de remplacement et coordonnées fictives doivent être complétés ou supprimés avant toute publication.</div>
   </footer>
-
   <script>
-    const photoInput = document.getElementById('photoInput');
-    photoInput.addEventListener('change', (event) => {
-      const gallery = document.getElementById('gallery');
-      gallery.replaceChildren();
-      Array.from(event.target.files).forEach((file) => {
-        if (!file.type.startsWith('image/')) return;
-        const img = document.createElement('img');
-        img.alt = 'Aperçu de la photo sélectionnée';
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Galerie locale : aperçu des fichiers choisis sur cet ordinateur.
+    const photoFiles = document.getElementById("photoFiles");
+    const galleryGrid = document.getElementById("galleryGrid");
+    photoFiles.addEventListener("change", () => {
+      Array.from(photoFiles.files || []).forEach(file => {
+        if (!file.type.startsWith("image/")) return;
+        const item = document.createElement("article");
+        item.className = "gallery-item";
+        const img = document.createElement("img");
+        img.alt = file.name;
         img.src = URL.createObjectURL(file);
-        gallery.appendChild(img);
+        const caption = document.createElement("p");
+        caption.textContent = file.name;
+        item.append(img, caption);
+        galleryGrid.appendChild(item);
       });
     });
 
-    document.getElementById('addVideo').addEventListener('click', () => {
-      const input = document.getElementById('youtubeUrl');
-      const value = input.value.trim();
-      let videoId = '';
+    // YouTube : accepte les URL usuelles et extrait l'identifiant de la vidéo.
+    const youtubeInput = document.getElementById("youtubeUrl");
+    const videoGrid = document.getElementById("videoGrid");
+    document.getElementById("addVideo").addEventListener("click", () => {
+      const raw = youtubeInput.value.trim();
+      let id = "";
       try {
-        const url = new URL(value);
-        if (url.hostname === 'youtu.be') videoId = url.pathname.slice(1);
-        if (url.hostname.endsWith('youtube.com')) {
-          videoId = url.searchParams.get('v') || '';
-          if (url.pathname.startsWith('/embed/')) videoId = url.pathname.split('/')[2] || '';
+        const url = new URL(raw);
+        if (url.hostname === "youtu.be") id = url.pathname.slice(1);
+        else if (url.hostname.endsWith("youtube.com")) {
+          id = url.searchParams.get("v") || "";
+          if (!id && url.pathname.startsWith("/embed/")) id = url.pathname.split("/")[2] || "";
+          if (!id && url.pathname.startsWith("/shorts/")) id = url.pathname.split("/")[2] || "";
         }
       } catch (_) {}
-      if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
-        alert('Veuillez saisir un lien YouTube valide.');
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) {
+        alert("Veuillez saisir un lien YouTube valide.");
         return;
       }
-      const wrapper = document.createElement('div');
-      wrapper.className = 'video';
-      const iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + videoId;
-      iframe.title = 'Vidéo YouTube';
-      iframe.loading = 'lazy';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      wrapper.appendChild(iframe);
-      document.getElementById('videoList').prepend(wrapper);
-      input.value = '';
+      const item = document.createElement("article");
+      item.className = "video-item";
+      const frame = document.createElement("iframe");
+      frame.className = "video-frame";
+      frame.src = "https://www.youtube-nocookie.com/embed/" + id;
+      frame.title = "Vidéo YouTube";
+      frame.loading = "lazy";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.allowFullscreen = true;
+      const caption = document.createElement("p");
+      caption.textContent = "Vidéo YouTube";
+      item.append(frame, caption);
+      videoGrid.appendChild(item);
+      youtubeInput.value = "";
     });
 
-    document.getElementById('contactForm').addEventListener('submit', (event) => {
+    // Chat de démonstration local : pas de diffusion vers d'autres visiteurs.
+    document.getElementById("chatForm").addEventListener("submit", event => {
       event.preventDefault();
-      document.getElementById('contactResult').textContent =
-        'Merci. Le formulaire est prêt, mais aucun message n’a été envoyé : la fonction serveur reste à configurer.';
+      const name = document.getElementById("chatName").value.trim();
+      const message = document.getElementById("chatText").value.trim();
+      if (!name || !message) return;
+      const box = document.getElementById("chatMessages");
+      if (box.querySelector(".hint")) box.innerHTML = "";
+      const bubble = document.createElement("div");
+      bubble.className = "chat-message";
+      const author = document.createElement("strong");
+      author.textContent = name + " : ";
+      const content = document.createElement("span");
+      content.textContent = message;
+      bubble.append(author, content);
+      box.appendChild(bubble);
+      box.scrollTop = box.scrollHeight;
+      document.getElementById("chatText").value = "";
     });
+
   </script>
 </body>
 </html>
