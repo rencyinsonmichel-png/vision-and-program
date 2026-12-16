@@ -131,6 +131,10 @@ const loginScreen = $("loginScreen"), app = $("app");
 const loginStatus = $("loginStatus"), appStatus = $("appStatus");
 let supabase = null;
 
+// Déclarées avant toute tentative de chargement de session.
+const sectionSelect = $("contentSection");
+const contentTitles = {accueil:"Accueil",biographie:"Biographie",vision:"Vision",programme:"Programme",actualites:"Actualités",galerie:"Galerie",videos:"Vidéos",contact:"Contact"};
+
 function showStatus(el, message, type="") {
   el.textContent = message;
   el.className = "notice" + (type ? " " + type : "");
@@ -229,8 +233,6 @@ $("addVideo").addEventListener("click", async () => {
 });
 
 // Éditeur des huit rubriques du site
-const sectionSelect = $("contentSection");
-const contentTitles = {accueil:"Accueil",biographie:"Biographie",vision:"Vision",programme:"Programme",actualites:"Actualités",galerie:"Galerie",videos:"Vidéos",contact:"Contact"};
 async function loadContent(){
   if(!supabase) return;
   const key=sectionSelect.value;
