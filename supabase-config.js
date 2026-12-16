@@ -1,5 +1,2 @@
-// Ces deux valeurs sont publiques côté navigateur.
-// Utilisez uniquement le Project URL et la Publishable key de Supabase.
-// NE JAMAIS mettre une clé "secret" ou le mot de passe de la base ici.
-export const SUPABASE_URL = "VOTRE_SUPABASE_PROJECT_URL";
-export const SUPABASE_PUBLISHABLE_KEY = "VOTRE_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://ojndpyxtbcwfsdtprhnb.supabase.co/rest/v1/";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OSdI5Q_0ovywH_E7gdL66Q_x9EixhfM";
