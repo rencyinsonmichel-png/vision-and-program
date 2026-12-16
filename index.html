@@ -86,8 +86,13 @@
     }
     .hero {
       color: white; overflow: hidden; position: relative;
-      background: radial-gradient(circle at 82% 20%, rgba(255,255,255,.13), transparent 25%),
-                  linear-gradient(115deg, #071f49, var(--blue) 58%, #123d7a);
+      background-color: #071f49;
+      background-image:
+        linear-gradient(115deg, rgba(4, 22, 53, .88), rgba(9, 43, 98, .72) 58%, rgba(18, 61, 122, .62)),
+        url("ond-accueil.webp");
+      background-size: cover;
+      background-position: center 48%;
+      background-repeat: no-repeat;
     }
     .hero::after {
       content: ""; position: absolute; width: 420px; height: 420px; border: 70px solid rgba(214,40,57,.35);
@@ -261,7 +266,6 @@
         <a href="#galerie">Galerie</a>
         <a href="#videos">Vidéos</a>
         <a href="#chat">Chat</a>
-        <a href="#dons">Dons</a>
         <a href="#contact">Contact</a>
       </nav>
       <a class="nav-cta" href="#contact">Informations</a>
@@ -417,28 +421,7 @@
       </div>
     </section>
 
-    <section id="dons">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Informations de contribution</div>
-          <h2>Dons — Natcash et MonCash</h2>
-          <p class="lead">Espace réservé aux informations vérifiées sur les modalités de contribution.</p>
-        </div>
-        <div class="donation-grid">
-          <article class="donation-card">
-            <h3>Natcash</h3>
-            <p>Les informations officielles de paiement seront ajoutées après vérification et autorisation.</p>
-            <p class="hint">Coordonnées non renseignées — aucun paiement n’est collecté depuis cette page.</p>
-          </article>
-          <article class="donation-card">
-            <h3>MonCash</h3>
-            <p>Les informations officielles de paiement seront ajoutées après vérification et autorisation.</p>
-            <p class="hint">Coordonnées non renseignées — aucun paiement n’est collecté depuis cette page.</p>
-          </article>
-        </div>
-        <p class="hint">Avant d’accepter des contributions à une candidature politique, vérifiez les règles haïtiennes applicables au financement politique ainsi que les conditions de Natcash et MonCash. N’ajoutez que des coordonnées autorisées et confirmées.</p>
-      </div>
-    </section>
+
 
     <section class="contact" id="contact">
       <div class="wrap">
