@@ -73,6 +73,7 @@ footer{padding:20px 4px;color:var(--muted);font-size:12px;text-align:center}
     <div class="nav-label">MENU PRINCIPAL</div>
     <nav>
       <a class="active" href="#dashboard"><span>▦</span>Vue d’ensemble</a>
+      <a href="#content"><span>✎</span>Modifier les pages</a>
       <a href="#photos"><span>▧</span>Publier des photos</a>
       <a href="#videos"><span>▶</span>Vidéos YouTube</a>
     </nav>
@@ -89,6 +90,16 @@ footer{padding:20px 4px;color:var(--muted);font-size:12px;text-align:center}
       <article class="stat"><div class="stat-top"><span>Vidéos</span><span class="stat-icon">▶</span></div><strong>YouTube</strong><small>Ajouter une vidéo par son lien</small></article>
       <article class="stat"><div class="stat-top"><span>Compte</span><span class="stat-icon">✓</span></div><strong>Connecté</strong><small>Authentification Supabase</small></article>
     </div>
+    <section class="section" id="content">
+      <div class="section-head"><div><h2>Modifier les pages du site</h2><p>Choisissez une rubrique, modifiez son titre et son texte, puis enregistrez. Les visiteurs verront les changements lorsque la page publique sera connectée.</p></div></div>
+      <div class="form-grid">
+        <div class="field"><label for="contentSection">Rubrique</label><select id="contentSection"><option value="accueil">Accueil</option><option value="biographie">Biographie</option><option value="vision">Vision</option><option value="programme">Programme</option><option value="actualites">Actualités</option><option value="galerie">Galerie</option><option value="videos">Vidéos</option><option value="contact">Contact</option></select></div>
+        <div class="field"><label for="contentTitle">Titre de la rubrique</label><input id="contentTitle" maxlength="180" placeholder="Titre à afficher"></div>
+        <div class="field full"><label>Texte et mise en forme</label><div class="actions" style="margin:0 0 8px"><button type="button" class="btn btn-light" data-cmd="bold"><b>Gras</b></button><button type="button" class="btn btn-light" data-cmd="italic"><i>Italique</i></button><button type="button" class="btn btn-light" data-cmd="underline"><u>Souligné</u></button><button type="button" class="btn btn-light" data-cmd="insertUnorderedList">• Liste</button><button type="button" class="btn btn-light" data-cmd="insertOrderedList">1. Liste numérotée</button><button type="button" class="btn btn-light" data-block="h2">Titre</button><button type="button" class="btn btn-light" data-block="h3">Sous-titre</button><button type="button" class="btn btn-light" data-block="p">Paragraphe</button><button type="button" class="btn btn-light" id="insertLink">Lien</button></div><div id="contentBody" contenteditable="true" role="textbox" aria-multiline="true" style="min-height:220px;border:1px solid #d6deea;border-radius:10px;padding:14px;line-height:1.6;outline-color:#1457a6"></div></div>
+      </div>
+      <div class="actions"><button id="saveContent" class="btn btn-red">Enregistrer les modifications</button><button id="reloadContent" class="btn btn-light">Recharger la rubrique</button></div>
+      <p class="help">Utilisez les boutons pour mettre le texte en gras, italique, souligné, créer des listes, des titres et des liens. N’insérez que du contenu vérifié et des liens fiables.</p>
+    </section>
     <section class="section" id="photos">
       <div class="section-head"><div><h2>Publier des photos</h2><p>Sélectionnez des images depuis votre ordinateur et ajoutez une légende.</p></div></div>
       <div class="form-grid">
@@ -149,7 +160,7 @@ try {
   supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const { data, error } = await supabase.auth.getSession();
   if (error) throw error;
-  if (data.session) showApp(data.session.user);
+  if (data.session) { showApp(data.session.user); await loadContent(); }
   else showStatus(loginStatus, "Configuration chargée. Connectez-vous avec votre compte administrateur.", "success");
 } catch (error) {
   showLogin(friendlyError(error), "error");
@@ -165,6 +176,7 @@ $("login").addEventListener("click", async () => {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
     showApp(data.user);
+    await loadContent();
     showStatus(appStatus, "Connexion réussie. Votre session est active.", "success");
     $("password").value = "";
   } catch (error) {
@@ -216,6 +228,31 @@ $("addVideo").addEventListener("click", async () => {
   $("addVideo").disabled = false;
 });
 
+// Éditeur des huit rubriques du site
+const sectionSelect = $("contentSection");
+const contentTitles = {accueil:"Accueil",biographie:"Biographie",vision:"Vision",programme:"Programme",actualites:"Actualités",galerie:"Galerie",videos:"Vidéos",contact:"Contact"};
+async function loadContent(){
+  if(!supabase) return;
+  const key=sectionSelect.value;
+  showStatus(appStatus,"Chargement du contenu…");
+  const {data,error}=await supabase.from("site_content").select("title,body_html").eq("section_key",key).maybeSingle();
+  if(error){showStatus(appStatus,"Impossible de charger : "+error.message,"error");return;}
+  $("contentTitle").value=data?.title||contentTitles[key];
+  $("contentBody").innerHTML=data?.body_html||"";
+  showStatus(appStatus,"Rubrique prête à être modifiée.","success");
+}
+sectionSelect.addEventListener("change",loadContent);
+$("reloadContent").addEventListener("click",loadContent);
+$("saveContent").addEventListener("click",async()=>{
+  if(!supabase)return;
+  const key=sectionSelect.value, title=$("contentTitle").value.trim(), body=$("contentBody").innerHTML;
+  if(!title)return showStatus(appStatus,"Ajoutez un titre avant d’enregistrer.","error");
+  const {error}=await supabase.from("site_content").upsert({section_key:key,title,body_html:body,updated_at:new Date().toISOString()},{onConflict:"section_key"});
+  showStatus(appStatus,error?"Enregistrement refusé : "+error.message:"Modifications enregistrées. La page publique les affichera si elle a été mise à jour.",error?"error":"success");
+});
+document.querySelectorAll("[data-cmd]").forEach(btn=>btn.addEventListener("click",()=>{ $("contentBody").focus(); document.execCommand(btn.dataset.cmd,false,null); }));
+document.querySelectorAll("[data-block]").forEach(btn=>btn.addEventListener("click",()=>{ $("contentBody").focus(); document.execCommand("formatBlock",false,btn.dataset.block); }));
+$("insertLink").addEventListener("click",()=>{const url=prompt("Collez l’adresse du lien (https://…)");if(url&&/^https?:\/\//i.test(url)){ $("contentBody").focus();document.execCommand("createLink",false,url); }});
 document.querySelectorAll("nav a").forEach(link => link.addEventListener("click", () => {
   document.querySelectorAll("nav a").forEach(item => item.classList.remove("active"));
   link.classList.add("active");
