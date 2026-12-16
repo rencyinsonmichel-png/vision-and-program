@@ -132,7 +132,7 @@
     .gallery-item p, .video-item p { padding: 10px 14px; margin: 0; color: var(--muted); font-size: 13px; }
     .video-frame { width: 100%; aspect-ratio: 16/9; border: 0; display: block; }
     .chat-box { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: white; }
-    .chat-status { padding: 12px 16px; background: #fff2f3; color: #8b1e2b; font-size: 13px; }
+    .chat-status { padding: 12px 16px; background: #eaf0fa; color: var(--blue); font-size: 13px; }
     .chat-messages { min-height: 180px; max-height: 320px; overflow-y: auto; padding: 16px; }
     .chat-message { padding: 10px 12px; margin: 8px 0; background: #eef3fb; border-radius: 12px; overflow-wrap: anywhere; }
     .chat-message strong { color: var(--blue); }
@@ -312,11 +312,11 @@
         <div class="section-head">
           <div class="kicker">Échanges et questions</div>
           <h2>Chat / espace de discussion</h2>
-          <p class="lead">Un espace de démonstration pour écrire un nom et poser une question.</p>
+          <p class="lead">Un espace public pour échanger des messages et des questions en temps réel.</p>
         </div>
         <div class="feature-panel">
           <div class="chat-box">
-            <div class="chat-status">Version de démonstration : les messages sont visibles uniquement dans ce navigateur et ne sont pas partagés avec les autres visiteurs.</div>
+            <div class="chat-status" id="chatStatus">Connexion au chat en cours…</div>
             <div class="chat-messages" id="chatMessages" aria-live="polite">
               <p class="hint">Aucun message pour le moment. Vous pouvez écrire le premier message ci-dessous.</p>
             </div>
@@ -330,7 +330,7 @@
               <button class="button" type="submit">Envoyer le message</button>
             </div>
           </form>
-          <p class="hint">Pour un chat public en temps réel, il faudra connecter Supabase et configurer les règles de sécurité et de modération. Cette maquette n’envoie aucun message sur Internet.</p>
+          <p class="hint">Les messages publiés sont visibles par tous. Évitez de partager des informations personnelles. Les messages abusifs peuvent être signalés à l’administrateur.</p>
         </div>
       </div>
     </section>
@@ -435,24 +435,125 @@
       youtubeInput.value = "";
     });
 
-    // Chat de démonstration local : pas de diffusion vers d'autres visiteurs.
-    document.getElementById("chatForm").addEventListener("submit", event => {
-      event.preventDefault();
-      const name = document.getElementById("chatName").value.trim();
-      const message = document.getElementById("chatText").value.trim();
-      if (!name || !message) return;
-      const box = document.getElementById("chatMessages");
-      if (box.querySelector(".hint")) box.innerHTML = "";
+  </script>
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+    import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+
+    const chatForm = document.getElementById("chatForm");
+    const chatName = document.getElementById("chatName");
+    const chatText = document.getElementById("chatText");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatStatus = document.getElementById("chatStatus");
+    const sendButton = chatForm.querySelector('button[type="submit"]');
+    let lastSentAt = 0;
+
+    function showChatStatus(message, isError = false) {
+      chatStatus.textContent = message;
+      chatStatus.style.background = isError ? "#fff2f3" : "#eaf0fa";
+      chatStatus.style.color = isError ? "#8b1e2b" : "#092b62";
+    }
+
+    function displayChatMessage(row) {
+      const emptyHint = chatMessages.querySelector(".hint");
+      if (emptyHint) emptyHint.remove();
+      // Prevent duplicates if the same row is received more than once.
+      if (chatMessages.querySelector('[data-message-id="' + row.id + '"]')) return;
       const bubble = document.createElement("div");
       bubble.className = "chat-message";
+      bubble.dataset.messageId = row.id;
       const author = document.createElement("strong");
-      author.textContent = name + " : ";
+      author.textContent = row.name + " : ";
       const content = document.createElement("span");
-      content.textContent = message;
-      bubble.append(author, content);
-      box.appendChild(bubble);
-      box.scrollTop = box.scrollHeight;
-      document.getElementById("chatText").value = "";
+      content.textContent = row.message;
+      const date = document.createElement("small");
+      date.style.display = "block";
+      date.style.color = "#667085";
+      date.style.fontSize = "11px";
+      date.textContent = new Date(row.created_at).toLocaleString();
+      bubble.append(author, content, date);
+      chatMessages.appendChild(bubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    async function startPublicChat() {
+      if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+        showChatStatus("La configuration du chat est manquante.", true);
+        return;
+      }
+      const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+      const { data, error } = await db
+        .from("chat_messages")
+        .select("id,name,message,created_at")
+        .order("created_at", { ascending: true })
+        .limit(100);
+
+      if (error) {
+        console.error("Chargement du chat :", error);
+        showChatStatus("Impossible de charger les messages. Vérifiez les règles Supabase.", true);
+      } else {
+        chatMessages.replaceChildren();
+        if (!data || data.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "hint";
+          empty.textContent = "Aucun message pour le moment. Vous pouvez écrire le premier message.";
+          chatMessages.appendChild(empty);
+        } else {
+          data.forEach(displayChatMessage);
+        }
+        showChatStatus("Chat public connecté : les messages sont publiés automatiquement.");
+      }
+
+      db.channel("public-chat-live")
+        .on("postgres_changes", {
+          event: "INSERT",
+          schema: "public",
+          table: "chat_messages"
+        }, payload => displayChatMessage(payload.new))
+        .subscribe(status => {
+          if (status === "SUBSCRIBED") {
+            showChatStatus("Chat connecté en direct : les messages apparaissent automatiquement.");
+          } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+            showChatStatus("Les messages chargés restent visibles, mais la connexion en direct a échoué. Vérifiez Realtime dans Supabase.", true);
+          }
+        });
+
+      chatForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        const name = chatName.value.trim();
+        const message = chatText.value.trim();
+        if (name.length < 2 || message.length < 2) {
+          showChatStatus("Le nom et le message doivent contenir au moins 2 caractères.", true);
+          return;
+        }
+        if (name.length > 50 || message.length > 1000) {
+          showChatStatus("Le nom est limité à 50 caractères et le message à 1 000.", true);
+          return;
+        }
+        const now = Date.now();
+        if (now - lastSentAt < 8000) {
+          showChatStatus("Veuillez attendre quelques secondes avant d’envoyer un autre message.", true);
+          return;
+        }
+        sendButton.disabled = true;
+        sendButton.textContent = "Envoi…";
+        const { error: insertError } = await db.from("chat_messages").insert({ name, message });
+        sendButton.disabled = false;
+        sendButton.textContent = "Envoyer le message";
+        if (insertError) {
+          console.error("Envoi du chat :", insertError);
+          showChatStatus("Le message n’a pas été envoyé. Réessayez dans un instant.", true);
+          return;
+        }
+        lastSentAt = Date.now();
+        chatText.value = "";
+        showChatStatus("Message publié. Il est maintenant visible par les visiteurs.");
+      });
+    }
+
+    startPublicChat().catch(error => {
+      console.error(error);
+      showChatStatus("Une erreur empêche le chat de démarrer.", true);
     });
   </script>
   <script type="module">
