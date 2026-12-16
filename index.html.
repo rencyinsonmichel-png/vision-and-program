@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rency Inson Michel | Vision et Programme</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #222; }
+    header { background: #123b2a; color: white; padding: 25px 7%; }
+    header h1 { margin-bottom: 8px; }
+    nav { background: #09291d; padding: 14px 7%; display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { color: white; text-decoration: none; }
+    .hero { background: #eaf2ed; padding: 65px 7%; text-align: center; }
+    .hero h2 { font-size: 34px; color: #123b2a; margin-bottom: 15px; }
+    .container { max-width: 1100px; margin: auto; padding: 45px 20px; }
+    h2 { color: #123b2a; margin-bottom: 18px; }
+    section { scroll-margin-top: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 18px; }
+    .card { background: #f3f6f4; padding: 22px; border-radius: 10px; }
+    button { background: #17633e; color: white; border: 0; padding: 11px 18px; border-radius: 6px; cursor: pointer; }
+    input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 12px; }
+    .gallery img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+    .video { position: relative; padding-bottom: 56.25%; height: 0; margin-top: 15px; }
+    .video iframe { position: absolute; width: 100%; height: 100%; left: 0; top: 0; }
+    .chatbox { background: #f3f6f4; padding: 20px; border-radius: 10px; }
+    #messages { height: 220px; overflow-y: auto; background: white; padding: 12px; margin-bottom: 10px; }
+    footer { background: #09291d; color: white; text-align: center; padding: 25px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Rency Inson Michel</h1>
+  <p>Vision, programme et informations publiques</p>
+</header>
+
+<nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#biographie">Biographie</a>
+  <a href="#programme">Programme</a>
+  <a href="#actualites">Actualités</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#videos">Vidéos</a>
+  <a href="#chat">Questions</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="accueil">
+  <h2>Bienvenue sur le site officiel</h2>
+  <p>Retrouvez ici les informations, les propositions et les activités publiques de Rency Inson Michel.</p>
+</section>
+
+<section class="container" id="biographie">
+  <h2>Biographie</h2>
+  <p>Cette section présente le parcours de Rency Inson Michel. Les informations biographiques seront ajoutées et vérifiées avant publication.</p>
+</section>
+
+<section class="container" id="programme">
+  <h2>Programme et engagements</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Éducation</h3>
+      <p>Informations et propositions concernant l'éducation.</p>
+    </div>
+    <div class="card">
+      <h3>Développement local</h3>
+      <p>Informations sur les projets et initiatives locales.</p>
+    </div>
+    <div class="card">
+      <h3>Services publics</h3>
+      <p>Informations concernant les services à la population.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="actualites">
+  <h2>Actualités</h2>
+  <p>Les annonces et nouvelles activités seront publiées dans cette rubrique.</p>
+</section>
+
+<section class="container" id="galerie">
+  <h2>Galerie photos</h2>
+  <p>Choisissez des photos depuis votre ordinateur pour les prévisualiser.</p>
+  <input type="file" id="photoInput" accept="image/*" multiple>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="container" id="videos">
+  <h2>Vidéos YouTube</h2>
+  <p>Ajoutez un lien YouTube pour afficher une vidéo.</p>
+  <input id="youtubeUrl" placeholder="Collez le lien YouTube ici">
+  <button onclick="addVideo()">Ajouter la vidéo</button>
+  <div id="videoList"></div>
+</section>
+
+<section class="container" id="chat">
+  <h2>Questions et réponses</h2>
+  <p>Cette première version présente une démonstration locale du chat. Les visiteurs ne peuvent pas encore échanger entre eux en ligne.</p>
+  <div class="chatbox">
+    <div id="messages">
+      <p><strong>Assistant :</strong> Bonjour ! Vous pouvez poser une question sur les informations publiées sur ce site.</p>
+    </div>
+    <input id="question" placeholder="Écrivez votre question...">
+    <button onclick="sendMessage()">Envoyer</button>
+  </div>
+</section>
+
+<section class="container" id="contact">
+  <h2>Contact et informations</h2>
+  <form onsubmit="sendContact(event)">
+    <input id="name" placeholder="Votre nom" required>
+    <input id="email" type="email" placeholder="Votre adresse e-mail" required>
+    <textarea id="message" placeholder="Votre message" required></textarea>
+    <button type="submit">Envoyer</button>
+  </form>
+  <p id="contactResult"></p>
+  <p>Les coordonnées officielles seront ajoutées après vérification.</p>
+</section>
+
+<footer>
+  <p>© 2026 Rency Inson Michel — Site d'information</p>
+</footer>
+
+<script>
+  document.getElementById("photoInput").addEventListener("change", function(event) {
+    const gallery = document.getElementById("gallery");
+    Array.from(event.target.files).forEach(file => {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.alt = "Photo de la galerie";
+      gallery.appendChild(img);
+    });
+  });
+
+  function addVideo() {
+    const url = document.getElementById("youtubeUrl").value.trim();
+    const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (!match) {
+      alert("Veuillez entrer un lien YouTube valide.");
+      return;
+    }
+    const box = document.createElement("div");
+    box.className = "video";
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube.com/embed/" + match[1];
+    iframe.allowFullscreen = true;
+    iframe.title = "Vidéo YouTube";
+    box.appendChild(iframe);
+    document.getElementById("videoList").appendChild(box);
+    document.getElementById("youtubeUrl").value = "";
+  }
+
+  function sendMessage() {
+    const input = document.getElementById("question");
+    if (!input.value.trim()) return;
+    const p = document.createElement("p");
+    p.textContent = "Vous : " + input.value;
+    document.getElementById("messages").appendChild(p);
+    input.value = "";
+  }
+
+  function sendContact(event) {
+    event.preventDefault();
+    document.getElementById("contactResult").textContent =
+      "Démonstration : aucun message n'a été envoyé. Un service serveur sera nécessaire.";
+  }
+</script>
+
+</body>
+</html>
