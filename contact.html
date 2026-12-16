@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Site officiel de présentation de Rency Inson Michel, candidat à la députation de Grande-Rivière-du-Nord."><meta name="theme-color" content="#092b62"><title>Contact | Rency Inson Michel</title><style>
+    :root {
+      --blue: #092b62;
+      --blue-2: #12458d;
+      --red: #d62839;
+      --ink: #172033;
+      --muted: #667085;
+      --paper: #f5f7fb;
+      --white: #fff;
+      --line: #e5eaf2;
+      --shadow: 0 18px 45px rgba(9, 43, 98, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topline { height: 7px; background: linear-gradient(90deg, var(--blue) 0 50%, var(--red) 50% 100%); }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; color: var(--blue); letter-spacing: -.03em; }
+    .mark {
+      width: 42px; height: 42px; display: grid; place-items: center; color: white;
+      border-radius: 12px; font-weight: 900; background: linear-gradient(140deg, var(--blue) 0 55%, var(--red) 55%);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .12em; font-weight: 700; }
+    nav { display: flex; gap: 24px; align-items: center; font-size: 14px; font-weight: 650; }
+    nav a {
+      position: relative;
+      display: inline-block;
+      padding: 9px 0;
+      transition: color .25s ease, transform .25s ease;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    nav a:hover, nav a:focus-visible {
+      color: var(--red);
+      transform: translateY(-3px);
+    }
+    nav a:hover::after, nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+    nav a:active { transform: translateY(0) scale(.96); }
+    .nav-cta, .button {
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+    .nav-cta:hover, .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(214,40,57,.28);
+      filter: brightness(1.08);
+    }
+    .nav-cta:active, .button:active { transform: translateY(0) scale(.97); }
+    .nav-cta, .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      border: 0; border-radius: 999px; padding: 12px 20px; font-weight: 750;
+      background: var(--red); color: white; cursor: pointer;
+    }
+    .hero {
+      color: white; overflow: hidden; position: relative;
+      background-color: #071f49;
+      background-image:
+        linear-gradient(115deg, rgba(4, 22, 53, .88), rgba(9, 43, 98, .72) 58%, rgba(18, 61, 122, .62)),
+        url("ond-accueil.webp");
+      background-size: cover;
+      background-position: center 48%;
+      background-repeat: no-repeat;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 420px; height: 420px; border: 70px solid rgba(214,40,57,.35);
+      border-radius: 50%; right: -180px; bottom: -240px;
+    }
+    .hero-grid { min-height: 550px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; padding-top: 70px; padding-bottom: 70px; position: relative; z-index: 1; }
+    .eyebrow { color: #ffb9c0; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 800; }
+    h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.02; letter-spacing: -.055em; margin: 18px 0; }
+    .hero p { color: #e2eaf7; font-size: 18px; max-width: 620px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .button.secondary { color: white; background: transparent; border: 1px solid rgba(255,255,255,.5); }
+    .portrait {
+      min-height: 365px; display: grid; place-items: center; padding: 28px;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
+      box-shadow: 0 25px 70px rgba(0,0,0,.16);
+    }
+    .portrait {
+      isolation: isolate;
+      animation: portrait-float 6s ease-in-out infinite;
+    }
+    .portrait::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 72%;
+      height: 72%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .32);
+      filter: blur(48px);
+      animation: portrait-glow 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .portrait-inner {
+      position: relative;
+      box-shadow: 0 0 18px rgba(255,255,255,.45), 0 0 42px rgba(74,151,255,.38);
+      animation: photo-light 3.8s ease-in-out infinite;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+      filter: saturate(1.04) contrast(1.02);
+      transition: transform .7s ease, filter .7s ease;
+    }
+    .portrait:hover .hero-photo {
+      transform: scale(1.035);
+      filter: saturate(1.12) brightness(1.06) contrast(1.03);
+    }
+    @keyframes portrait-glow {
+      0%, 100% { opacity: .48; transform: scale(.88); }
+      50% { opacity: .95; transform: scale(1.12); }
+    }
+    @keyframes photo-light {
+      0%, 100% { box-shadow: 0 0 15px rgba(255,255,255,.35), 0 0 30px rgba(74,151,255,.28); }
+      50% { box-shadow: 0 0 25px rgba(255,255,255,.75), 0 0 58px rgba(74,151,255,.58); }
+    }
+    @keyframes portrait-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .portrait-inner {
+      width: min(100%, 300px); aspect-ratio: 4/5; border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      background: linear-gradient(160deg, #e8eef8, #cbd8ea); color: var(--blue); padding: 25px;
+      border: 5px solid rgba(255,255,255,.8);
+    }
+    .portrait-inner strong { font-size: 24px; line-height: 1.15; }
+    .portrait-inner span { margin-top: 12px; font-size: 12px; color: #536783; }
+    .portrait-inner .silhouette { font-size: 76px; margin-bottom: 12px; opacity: .7; }
+    section { padding: 82px 0; }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .kicker { color: var(--red); text-transform: uppercase; font-size: 12px; font-weight: 850; letter-spacing: .14em; }
+    h2 { color: var(--blue); font-size: clamp(30px, 4vw, 43px); line-height: 1.12; letter-spacing: -.04em; margin: 10px 0 14px; }
+    .lead { color: var(--muted); font-size: 17px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: start; }
+    .info-card { padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; }
+    .info-card h3 { color: var(--blue); margin-top: 0; }
+    .info-card p { color: var(--muted); margin-bottom: 0; }
+    .pillars { background: var(--paper); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 25px; box-shadow: 0 8px 24px rgba(9,43,98,.04); }
+    .card .number { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: #eaf0fa; color: var(--blue); font-weight: 900; }
+    .card h3 { color: var(--blue); margin: 17px 0 8px; }
+    .card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .updates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .update { padding: 24px; border-left: 4px solid var(--red); background: white; border-radius: 0 16px 16px 0; box-shadow: var(--shadow); }
+    .update small { color: var(--red); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .update h3 { color: var(--blue); margin: 8px 0; }
+    .update p { color: var(--muted); margin: 0; }
+    .contact { background: var(--blue); color: white; }
+    .contact h2 { color: white; }
+    .contact .lead { color: #d8e3f4; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 34px; border: 1px solid rgba(255,255,255,.2); border-radius: 22px; background: rgba(255,255,255,.07); }
+    .contact-box p { color: #d8e3f4; margin-bottom: 0; }
+    footer { background: #061a3b; color: #c8d4e7; padding: 25px 0; font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .disclaimer { color: #8192ad; font-size: 11px; margin-top: 8px; }
+
+    .media-section { background: var(--paper); }
+    .feature-panel {
+      background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 26px; box-shadow: var(--shadow);
+    }
+    .field-label { display: block; color: var(--blue); font-weight: 750; margin: 14px 0 7px; }
+    .field-input, .field-textarea {
+      width: 100%; border: 1px solid #cfd8e6; border-radius: 12px;
+      padding: 12px 14px; font: inherit; background: white; color: var(--ink);
+    }
+    .field-textarea { min-height: 95px; resize: vertical; }
+    .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .button.blue { background: var(--blue); }
+    .hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+    .gallery-grid, .video-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px;
+    }
+    .gallery-item, .video-item {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: white;
+    }
+    .gallery-item img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .gallery-item p, .video-item p { padding: 10px 14px; margin: 0; color: var(--muted); font-size: 13px; }
+    .video-frame { width: 100%; aspect-ratio: 16/9; border: 0; display: block; }
+    .chat-box { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: white; }
+    .chat-status { padding: 12px 16px; background: #fff2f3; color: #8b1e2b; font-size: 13px; }
+    .chat-messages { min-height: 180px; max-height: 320px; overflow-y: auto; padding: 16px; }
+    .chat-message { padding: 10px 12px; margin: 8px 0; background: #eef3fb; border-radius: 12px; overflow-wrap: anywhere; }
+    .chat-message strong { color: var(--blue); }
+.donation-card h3 { color: var(--blue); margin-top: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+    @media (max-width: 800px) {
+      .gallery-grid, .video-grid,
+}
+
+    @media (max-width: 800px) {
+      .nav { padding: 14px 0; align-items: flex-start; flex-direction: column; gap: 12px; }
+      nav { width: 100%; overflow-x: auto; gap: 18px; padding-bottom: 5px; }
+      .nav-cta { display: none; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 32px; min-height: auto; }
+      .portrait { min-height: 300px; }
+      .cards { grid-template-columns: 1fr; }
+      .updates { grid-template-columns: 1fr; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+  
+.page-banner{padding:42px 0 8px;background:var(--paper)}.page-banner h1{color:var(--blue);font-size:clamp(36px,5vw,56px);margin:8px 0}nav a[aria-current="page"]{color:var(--red)}nav a[aria-current="page"]::after{transform:scaleX(1)}
+</style></head><body><div class="topline"></div>
+<header><div class="wrap nav">
+<a class="brand" href="index.html" aria-label="Accueil"><span class="mark">RM</span><span>RENCY INSON MICHEL<small>GRANDE-RIVIÈRE-DU-NORD</small></span></a>
+<nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="biographie.html">Biographie</a><a href="engagements.html">Engagements</a><a href="actualites.html">Actualités</a><a href="galerie.html">Galerie</a><a href="videos.html">Vidéos</a><a href="chat.html">Chat</a><a href="contact.html" aria-current="page">Contact</a></nav>
+<a class="nav-cta" href="contact.html">Informations</a>
+</div></header><main><section class="page-banner"><div class="wrap"><div class="kicker">Rency Inson Michel</div><h1>Contact</h1><p class="lead">Grande-Rivière-du-Nord</p></div></section><section class="contact" id="contact">
+<div class="wrap">
+<div class="contact-box">
+<div>
+<div class="kicker">Contact officiel</div>
+<h2>Rester informé</h2>
+<p>Les coordonnées officielles et les liens vers les plateformes publiques seront ajoutés après validation.</p>
+</div>
+<a class="button" href="mailto:contact@example.com">Adresse e-mail à configurer</a>
+</div>
+</div>
+</section></main><footer>
+<div class="wrap footer-inner">
+<div>© <span id="year"></span> Rency Inson Michel — Grande-Rivière-du-Nord</div>
+<div>Site de présentation et d'information publique</div>
+</div>
+<div class="wrap disclaimer">Les textes de remplacement et coordonnées fictives doivent être complétés ou supprimés avant toute publication.</div>
+</footer><script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+    import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+    const chatForm = document.getElementById("chatForm");
+    const chatName = document.getElementById("chatName");
+    const chatText = document.getElementById("chatText");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatStatus = document.getElementById("chatStatus");
+
+    function setChatStatus(message, error = false) {
+      if (!chatStatus) return;
+      chatStatus.textContent = message;
+      chatStatus.style.color = error ? "#9b1c2b" : "";
+    }
+
+    function renderChatMessage(row) {
+      if (!row || !chatMessages || !row.id) return;
+      if (chatMessages.querySelector('[data-chat-id="' + row.id + '"]')) return;
+      const empty = chatMessages.querySelector(".hint");
+      if (empty) empty.remove();
+
+      const item = document.createElement("div");
+      item.className = "chat-message";
+      item.dataset.chatId = row.id;
+      const author = document.createElement("strong");
+      author.textContent = (row.name || "Visiteur") + " : ";
+      const message = document.createElement("span");
+      message.textContent = row.message || "";
+      const date = document.createElement("small");
+      date.style.display = "block";
+      date.style.opacity = ".65";
+      date.style.marginTop = "4px";
+      const parsedDate = row.created_at ? new Date(row.created_at) : null;
+      date.textContent = parsedDate && !Number.isNaN(parsedDate.getTime())
+        ? parsedDate.toLocaleString("fr-FR") : "";
+      item.append(author, message, date);
+      chatMessages.appendChild(item);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    async function connectPublicChat(db) {
+      if (!chatForm || !chatMessages) return;
+      try {
+        const { data, error } = await db.from("chat_messages")
+          .select("id,name,message,created_at")
+          .order("created_at", { ascending: true })
+          .limit(100);
+        if (error) throw error;
+
+        chatMessages.innerHTML = "";
+        if (!data || data.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "hint";
+          empty.textContent = "Aucun message pour le moment. Soyez le premier à écrire.";
+          chatMessages.appendChild(empty);
+        } else {
+          data.forEach(renderChatMessage);
+        }
+        setChatStatus("Chat connecté. Les messages sont partagés avec les visiteurs.");
+
+        chatForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const name = chatName.value.trim();
+          const message = chatText.value.trim();
+          if (name.length < 2 || message.length < 2) {
+            setChatStatus("Saisissez un nom et un message d’au moins 2 caractères.", true);
+            return;
+          }
+          const button = chatForm.querySelector('button[type="submit"]');
+          button.disabled = true;
+          const originalLabel = button.textContent;
+          button.textContent = "Envoi…";
+          const { data: inserted, error: insertError } = await db
+            .from("chat_messages")
+            .insert({ name, message })
+            .select("id,name,message,created_at")
+            .single();
+          button.disabled = false;
+          button.textContent = originalLabel;
+          if (insertError) {
+            console.error("Erreur d’envoi du chat :", insertError);
+            setChatStatus("Envoi impossible. Vérifiez la configuration SQL du chat dans Supabase.", true);
+            return;
+          }
+          renderChatMessage(inserted);
+          chatText.value = "";
+          setChatStatus("Message publié avec succès.");
+        });
+
+        db.channel("public-chat-messages")
+          .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages" },
+            (payload) => renderChatMessage(payload.new))
+          .subscribe((status) => {
+            if (status === "SUBSCRIBED") setChatStatus("Chat connecté en temps réel.");
+            if (status === "CHANNEL_ERROR" || status === "TIMED_OUT")
+              setChatStatus("Messages chargés, mais le temps réel n’est pas activé dans Supabase.", true);
+          });
+      } catch (error) {
+        console.error("Connexion au chat impossible :", error);
+        setChatStatus("Chat indisponible. Exécutez le fichier SQL de configuration du chat dans Supabase.", true);
+      }
+    }
+
+    const sectionMap = {
+      accueil: {id:"accueil", host:".hero-grid > div:first-child"},
+      biographie: {id:"biographie", host:".wrap"},
+      vision: {id:"engagements", host:".wrap"},
+      programme: {id:"engagements", host:".wrap"},
+      actualites: {id:"actualites", host:".wrap"},
+      galerie: {id:"galerie", host:".wrap"},
+      videos: {id:"videos", host:".wrap"},
+      contact: {id:"contact", host:".contact-box > div"}
+    };
+    function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+    try {
+      if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+        const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        await connectPublicChat(db);
+        const {data,error}=await db.from("site_content").select("section_key,title,body_html");
+        if (!error && data) data.forEach(row => {
+          const cfg=sectionMap[row.section_key]; if(!cfg) return;
+          const root=document.getElementById(cfg.id); if(!root) return;
+          const host=root.querySelector(cfg.host); if(!host) return;
+          let block=host.querySelector('[data-cms-section="'+row.section_key+'"]');
+          if(!block){ block=document.createElement("div"); block.dataset.cmsSection=row.section_key; block.style.marginTop="18px"; host.appendChild(block); }
+          block.innerHTML=(row.title?'<h3 style="color:inherit">'+escapeHtml(row.title)+'</h3>':"")+(row.body_html||"");
+        });
+      } else {
+        setChatStatus("Chat indisponible : configuration Supabase manquante.", true);
+      }
+    } catch (e) {
+      console.warn("Le contenu distant n’a pas pu être chargé.",e);
+      setChatStatus("Connexion au chat impossible. Vérifiez Supabase.", true);
+    }
+
+    // Affiche les vidéos publiées depuis le tableau de bord administrateur.
+    const videoGrid = document.getElementById("videoGrid");
+    if (videoGrid && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+      try {
+        const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const { data: videos, error } = await db
+          .from("youtube_videos")
+          .select("id,youtube_id,title,created_at")
+          .eq("is_published", true)
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        videoGrid.innerHTML = "";
+
+        if (!videos || videos.length === 0) {
+          videoGrid.innerHTML = '<p class="hint">Aucune vidéo publiée pour le moment.</p>';
+        } else {
+          videos.forEach(video => {
+            if (!/^[A-Za-z0-9_-]{11}$/.test(video.youtube_id || "")) return;
+            const item = document.createElement("article");
+            item.className = "video-item";
+
+            const frame = document.createElement("iframe");
+            frame.className = "video-frame";
+            frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(video.youtube_id);
+            frame.title = video.title || "Vidéo YouTube";
+            frame.loading = "lazy";
+            frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            frame.allowFullscreen = true;
+
+            item.appendChild(frame);
+            if (video.title) {
+              const caption = document.createElement("p");
+              caption.textContent = video.title;
+              item.appendChild(caption);
+            }
+            videoGrid.appendChild(item);
+          });
+        }
+      } catch (error) {
+        console.error("Chargement des vidéos impossible :", error);
+        videoGrid.innerHTML = '<p class="hint">Les vidéos ne peuvent pas être chargées pour le moment.</p>';
+      }
+    }
+  </script></body></html>
