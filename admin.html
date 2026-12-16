@@ -97,7 +97,7 @@ footer{padding:20px 4px;color:var(--muted);font-size:12px;text-align:center}
         <div class="field"><label for="contentTitle">Titre de la rubrique</label><input id="contentTitle" maxlength="180" placeholder="Titre à afficher"></div>
         <div class="field full"><label>Texte et mise en forme</label><div class="actions" style="margin:0 0 8px"><button type="button" class="btn btn-light" data-cmd="bold"><b>Gras</b></button><button type="button" class="btn btn-light" data-cmd="italic"><i>Italique</i></button><button type="button" class="btn btn-light" data-cmd="underline"><u>Souligné</u></button><button type="button" class="btn btn-light" data-cmd="insertUnorderedList">• Liste</button><button type="button" class="btn btn-light" data-cmd="insertOrderedList">1. Liste numérotée</button><button type="button" class="btn btn-light" data-block="h2">Titre</button><button type="button" class="btn btn-light" data-block="h3">Sous-titre</button><button type="button" class="btn btn-light" data-block="p">Paragraphe</button><button type="button" class="btn btn-light" id="insertLink">Lien</button></div><div id="contentBody" contenteditable="true" role="textbox" aria-multiline="true" style="min-height:220px;border:1px solid #d6deea;border-radius:10px;padding:14px;line-height:1.6;outline-color:#1457a6"></div></div>
       </div>
-      <div class="actions"><button id="saveContent" class="btn btn-red">Enregistrer les modifications</button><button id="reloadContent" class="btn btn-light">Recharger la rubrique</button></div>
+      <div class="actions"><button type="button" id="saveContent" class="btn btn-red">Enregistrer les modifications</button><button id="reloadContent" class="btn btn-light">Recharger la rubrique</button></div>
       <p class="help">Utilisez les boutons pour mettre le texte en gras, italique, souligné, créer des listes, des titres et des liens. N’insérez que du contenu vérifié et des liens fiables.</p>
     </section>
     <section class="section" id="photos">
@@ -245,12 +245,38 @@ async function loadContent(){
 }
 sectionSelect.addEventListener("change",loadContent);
 $("reloadContent").addEventListener("click",loadContent);
-$("saveContent").addEventListener("click",async()=>{
-  if(!supabase)return;
-  const key=sectionSelect.value, title=$("contentTitle").value.trim(), body=$("contentBody").innerHTML;
-  if(!title)return showStatus(appStatus,"Ajoutez un titre avant d’enregistrer.","error");
-  const {error}=await supabase.from("site_content").upsert({section_key:key,title,body_html:body,updated_at:new Date().toISOString()},{onConflict:"section_key"});
-  showStatus(appStatus,error?"Enregistrement refusé : "+error.message:"Modifications enregistrées. La page publique les affichera si elle a été mise à jour.",error?"error":"success");
+$("saveContent").addEventListener("click", async (event) => {
+  event.preventDefault();
+  const button = $("saveContent");
+  if (!supabase) {
+    showStatus(appStatus, "La connexion Supabase n’est pas active. Déconnectez-vous puis reconnectez-vous.", "error");
+    return;
+  }
+  const key = sectionSelect.value;
+  const title = $("contentTitle").value.trim();
+  const body = $("contentBody").innerHTML;
+  if (!title) {
+    showStatus(appStatus, "Ajoutez un titre avant d’enregistrer.", "error");
+    $("contentTitle").focus();
+    return;
+  }
+  button.disabled = true;
+  showStatus(appStatus, "Enregistrement en cours…");
+  try {
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!sessionData.session) throw new Error("Votre session a expiré. Reconnectez-vous.");
+    const { error } = await supabase.from("site_content").upsert(
+      { section_key: key, title, body_html: body, updated_at: new Date().toISOString() },
+      { onConflict: "section_key" }
+    );
+    if (error) throw error;
+    showStatus(appStatus, "Modifications enregistrées dans Supabase.", "success");
+  } catch (error) {
+    showStatus(appStatus, "Échec de l’enregistrement : " + (error?.message || String(error)), "error");
+  } finally {
+    button.disabled = false;
+  }
 });
 document.querySelectorAll("[data-cmd]").forEach(btn=>btn.addEventListener("click",()=>{ $("contentBody").focus(); document.execCommand(btn.dataset.cmd,false,null); }));
 document.querySelectorAll("[data-block]").forEach(btn=>btn.addEventListener("click",()=>{ $("contentBody").focus(); document.execCommand("formatBlock",false,btn.dataset.block); }));
