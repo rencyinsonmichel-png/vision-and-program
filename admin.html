@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration | Rency Inson Michel</title>
+<style>
+:root{--blue:#092b62;--red:#d62839;--ink:#172033;--muted:#667085;--paper:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:Arial,sans-serif;color:var(--ink)}
+main{max-width:760px;margin:40px auto;padding:24px}.panel{background:white;border:1px solid #e1e6ef;border-radius:18px;padding:24px;margin:18px 0}
+h1,h2{color:var(--blue)}label{display:block;margin:14px 0 6px;font-weight:bold;color:var(--blue)}
+input{width:100%;padding:12px;border:1px solid #ccd4e0;border-radius:10px;font:inherit}
+button{background:var(--red);color:white;border:0;border-radius:999px;padding:12px 20px;font-weight:bold;cursor:pointer;margin-top:14px}
+button.secondary{background:var(--blue)}button:disabled{opacity:.5}
+small,.hint{color:var(--muted)}#status{padding:12px;background:#eef3fb;border-radius:10px}
+</style>
+</head><body><main>
+<h1>Administration du site</h1>
+<p>Connectez-vous avec un compte administrateur Supabase pour publier des photos et des vidéos YouTube.</p>
+<div id="status">Configuration Supabase requise.</div>
+<section class="panel" id="loginPanel">
+<h2>Connexion administrateur</h2>
+<label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username">
+<label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password">
+<button id="login">Se connecter</button><button class="secondary" id="logout" hidden>Se déconnecter</button>
+</section>
+<section class="panel">
+<h2>Publier des photos</h2>
+<label for="photos">Choisir des photos depuis l’ordinateur</label><input id="photos" type="file" accept="image/*" multiple>
+<label for="caption">Légende (facultatif)</label><input id="caption" maxlength="120" placeholder="Description des photos">
+<button id="upload" disabled>Publier les photos</button>
+</section>
+<section class="panel">
+<h2>Ajouter une vidéo YouTube</h2>
+<label for="youtube">Lien YouTube</label><input id="youtube" type="url" placeholder="https://www.youtube.com/watch?v=...">
+<label for="title">Titre (facultatif)</label><input id="title" maxlength="120" placeholder="Titre de la vidéo">
+<button id="addVideo" disabled>Publier la vidéo</button>
+</section>
+<p class="hint">Ne partagez jamais le mot de passe administrateur. Créez les comptes administrateurs vous-même dans Supabase Authentication.</p>
+</main>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+const status=document.getElementById("status"), login=document.getElementById("login");
+const logout=document.getElementById("logout"), upload=document.getElementById("upload"), addVideo=document.getElementById("addVideo");
+if(!SUPABASE_URL.startsWith("https://") || SUPABASE_PUBLISHABLE_KEY.length<20 || SUPABASE_URL.includes("VOTRE_")){
+ status.textContent="Ajoutez d’abord le Project URL et la Publishable key dans supabase-config.js.";
+} else {
+ const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ async function refresh(){
+  const {data}=await supabase.auth.getSession(); const active=!!data.session;
+  upload.disabled=!active; addVideo.disabled=!active; logout.hidden=!active;
+  status.textContent=active?"Connecté. Vous pouvez publier du contenu.":"Non connecté.";
+ }
+ login.addEventListener("click",async()=>{
+  const {error}=await supabase.auth.signInWithPassword({email:document.getElementById("email").value,password:document.getElementById("password").value});
+  status.textContent=error?"Connexion refusée : vérifiez vos identifiants.":"Connexion réussie."; await refresh();
+ });
+ logout.addEventListener("click",async()=>{await supabase.auth.signOut();await refresh();});
+ upload.addEventListener("click",async()=>{
+  const files=[...document.getElementById("photos").files]; if(!files.length)return alert("Choisissez au moins une photo.");
+  upload.disabled=true;
+  for(const file of files){
+   if(!file.type.startsWith("image/"))continue;
+   const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+   const path=Date.now()+"-"+crypto.randomUUID()+"-"+safe;
+   const {error:upErr}=await supabase.storage.from("site-gallery").upload(path,file,{upsert:false});
+   if(upErr){status.textContent="Erreur pendant l’envoi d’une photo.";continue;}
+   const {error:dbErr}=await supabase.from("gallery_photos").insert({file_path:path,caption:document.getElementById("caption").value.trim(),is_published:true});
+   if(dbErr)status.textContent="Photo envoyée, mais publication en base impossible.";
+  }
+  upload.disabled=false; if(status.textContent==="Connecté. Vous pouvez publier du contenu.")status.textContent="Photos publiées.";
+ });
+ addVideo.addEventListener("click",async()=>{
+  let id="";try{const u=new URL(document.getElementById("youtube").value.trim());if(u.hostname==="youtu.be")id=u.pathname.slice(1);else if(u.hostname.endsWith("youtube.com"))id=u.searchParams.get("v")||u.pathname.split("/")[2]||"";}catch(e){}
+  if(!/^[A-Za-z0-9_-]{11}$/.test(id))return alert("Lien YouTube invalide.");
+  const {error}=await supabase.from("youtube_videos").insert({youtube_id:id,title:document.getElementById("title").value.trim(),is_published:true});
+  status.textContent=error?"Impossible de publier la vidéo. Vérifiez les droits administrateur.":"Vidéo publiée.";
+ });
+ await refresh();
+}
+</script></body></html>
