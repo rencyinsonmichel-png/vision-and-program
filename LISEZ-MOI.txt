@@ -1,26 +1,10 @@
-# Version développement — Vision and Program
+MISE À JOUR VISUELLE — RENCY INSON MICHEL
 
-Cette version conserve la structure et le style bleu/rouge/blanc du site.
+1. Remplacez les huit pages HTML par celles de ce dossier.
+2. Conservez dans le même dossier votre fichier supabase-config.js existant. Ne partagez jamais son contenu privé.
+3. Conservez photo-rency.jpg (photo du candidat) dans le même dossier.
+4. Conservez les autres fichiers et réglages Supabase déjà utilisés par votre site.
+5. Cette mise à jour modifie uniquement le CSS et retire la phrase de remplacement du pied de page. Les scripts JavaScript et les appels Supabase sont conservés.
+6. La section Dons n’est pas ajoutée.
 
-## Fichiers
-- `index.html` : site public, chat temps réel, galerie et vidéos.
-- `admin.html` : connexion administrateur, publication de photos et liens YouTube.
-- `supabase-config.js` : Project URL et Publishable key.
-- `supabase-setup.sql` : tables, règles d’accès et stockage.
-
-## Mise en route
-1. Dans Supabase, ouvrez **SQL Editor**, collez `supabase-setup.sql`, puis exécutez-le.
-2. Dans Supabase > Authentication, créez un utilisateur administrateur (email + mot de passe). Ne mettez pas le mot de passe dans un fichier.
-3. Ouvrez `supabase-config.js` et remplacez les deux valeurs de démonstration par le **Project URL** et la **Publishable key** de votre projet Supabase.
-4. Téléversez les quatre fichiers à la racine du dépôt GitHub `vision-and-program` et validez les changements.
-5. Ouvrez `https://VOTRE-NOM.github.io/vision-and-program/` pour le site et ajoutez `/admin.html` pour l’administration.
-
-## Sécurité
-- La Publishable key est destinée au navigateur. N’utilisez jamais une `Secret key`, `service_role` ou un mot de passe de base de données dans les fichiers du site.
-- Le chat autorise les visiteurs à publier des messages. Il faut prévoir une modération et une protection anti-spam avant une ouverture publique importante.
-- Les photos et vidéos sont gérées par un utilisateur connecté. Créez uniquement des comptes administrateurs de confiance.
-- Les règles SQL ci-dessus sont un point de départ. Pour une mise en production, ajoutez modération, limitation de fréquence et contrôles plus stricts des administrateurs.
-- La section dons reste informative : aucun paiement n’est activé. Vérifiez les règles applicables et les conditions de Natcash/MonCash avant d’accepter des contributions politiques.
-
-## Important
-Les secrets GitHub ne sont pas injectés automatiquement dans un site HTML statique GitHub Pages. Pour cette version simple, les deux valeurs publiques Supabase sont configurées dans `supabase-config.js`. La Publishable key est publique par conception; la sécurité dépend des politiques RLS.
+Pages : index.html, biographie.html, engagements.html, actualites.html, galerie.html, videos.html, chat.html, contact.html
