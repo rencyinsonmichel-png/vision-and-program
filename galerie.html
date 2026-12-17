@@ -2,330 +2,384 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Galerie photos de Rency Inson Michel, Grande-Rivière-du-Nord et Bahon.">
-<meta name="theme-color" content="#092b62">
-<title>Galerie | Rency Inson Michel</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galerie photos de Rency Inson Michel pour Grande-Rivière-du-Nord et Bahon.">
+  <meta name="theme-color" content="#092b62">
+  <title>Galerie photos | Rency Inson Michel</title>
 
-<style>
-:root {
-  --blue:#0a2f66;
-  --blue-2:#164b91;
-  --red:#c9273a;
-  --ink:#172033;
-  --muted:#667085;
-  --paper:#f4f6fa;
-  --white:#fff;
-  --line:#e1e7f0;
-  --shadow:0 16px 38px rgba(10,47,102,.09);
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
+  <style>
+    :root {
+      --blue: #092b62;
+      --blue-2: #12458d;
+      --red: #d62839;
+      --ink: #172033;
+      --muted: #667085;
+      --paper: #f5f7fb;
+      --white: #fff;
+      --line: #e5eaf2;
+      --shadow: 0 18px 45px rgba(9,43,98,.10);
+    }
 
-body {
-  margin:0;
-  font-family:Inter,Arial,sans-serif;
-  color:var(--ink);
-  background:#fff;
-  line-height:1.6;
-}
+    * { box-sizing: border-box; }
 
-a {color:inherit;text-decoration:none}
+    html { scroll-behavior: smooth; }
 
-.topline {
-  height:7px;
-  background:linear-gradient(90deg,var(--blue) 0 50%,var(--red) 50% 100%);
-}
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      color: var(--ink);
+      background: white;
+      line-height: 1.6;
+    }
 
-.wrap {
-  width:min(1120px,calc(100% - 40px));
-  margin:0 auto;
-}
+    a { color: inherit; text-decoration: none; }
 
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:rgba(255,255,255,.97);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-  box-shadow:0 5px 22px rgba(10,35,75,.055);
-}
+    h1, h2, h3, .brand {
+      font-family: Montserrat, sans-serif;
+    }
 
-.nav {
-  min-height:78px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
-}
+    .topline {
+      height: 7px;
+      background: linear-gradient(90deg,var(--blue) 0 50%,var(--red) 50% 100%);
+    }
 
-.brand {
-  display:flex;
-  align-items:center;
-  gap:14px;
-  font-weight:850;
-  color:var(--blue);
-  letter-spacing:-.03em;
-}
+    .wrap {
+      width: min(1120px,calc(100% - 40px));
+      margin: 0 auto;
+    }
 
-.mark {
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
-  color:white;
-  border-radius:10px;
-  font-weight:900;
-  background:linear-gradient(140deg,var(--blue) 0 55%,var(--red) 55%);
-  box-shadow:0 5px 14px rgba(10,47,102,.16);
-}
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
 
-.brand small {
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:.12em;
-  font-weight:700;
-}
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
 
-nav {
-  display:flex;
-  gap:clamp(12px,1.65vw,23px);
-  align-items:center;
-  font-size:13px;
-  font-weight:650;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      color: var(--blue);
+      letter-spacing: -.03em;
+    }
 
-nav a {
-  position:relative;
-  display:inline-block;
-  padding:9px 0;
-  transition:color .25s ease,transform .25s ease;
-}
+    .mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: white;
+      border-radius: 12px;
+      font-weight: 900;
+      background: linear-gradient(140deg,var(--blue) 0 55%,var(--red) 55%);
+    }
 
-nav a::after {
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:2px;
-  height:3px;
-  border-radius:99px;
-  background:linear-gradient(90deg,var(--blue),var(--red));
-  transform:scaleX(0);
-  transform-origin:left;
-  transition:transform .3s ease;
-}
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-family: Inter,sans-serif;
+      font-size: 10px;
+      letter-spacing: .08em;
+      font-weight: 700;
+    }
 
-nav a:hover,
-nav a:focus-visible,
-nav a[aria-current="page"] {
-  color:var(--red);
-}
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 650;
+    }
 
-nav a:hover::after,
-nav a:focus-visible::after,
-nav a[aria-current="page"]::after {
-  transform:scaleX(1);
-}
+    nav a {
+      position: relative;
+      padding: 9px 0;
+      transition: color .25s,transform .25s;
+    }
 
-.nav-cta,.button {
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  border:0;
-  border-radius:999px;
-  padding:12px 20px;
-  font-weight:750;
-  background:var(--red);
-  color:white;
-  cursor:pointer;
-  transition:transform .25s ease,box-shadow .25s ease;
-}
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg,var(--blue),var(--red));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
 
-.nav-cta:hover,.button:hover {
-  transform:translateY(-3px);
-  box-shadow:0 10px 24px rgba(214,40,57,.28);
-}
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: var(--red);
+    }
 
-.page-banner {
-  padding:58px 0 25px;
-  background:var(--paper);
-  border-bottom:1px solid var(--line);
-}
+    nav a:hover::after,
+    nav a[aria-current="page"]::after {
+      transform: scaleX(1);
+    }
 
-.kicker {
-  color:var(--red);
-  text-transform:uppercase;
-  font-size:12px;
-  font-weight:850;
-  letter-spacing:.14em;
-}
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 19px;
+      border-radius: 999px;
+      background: var(--red);
+      color: white;
+      font-weight: 750;
+      font-size: 13px;
+    }
 
-.page-banner h1 {
-  color:var(--blue);
-  font-size:clamp(36px,5vw,56px);
-  line-height:1.12;
-  margin:8px 0;
-  letter-spacing:-.04em;
-}
+    .page-banner {
+      padding: 55px 0 35px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
 
-.lead {
-  color:var(--muted);
-  font-size:17px;
-  margin:0;
-}
+    .kicker {
+      color: var(--red);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .14em;
+    }
 
-section {padding:75px 0}
+    h1 {
+      color: var(--blue);
+      font-size: clamp(36px,5vw,56px);
+      line-height: 1.1;
+      margin: 10px 0;
+      letter-spacing: -.04em;
+    }
 
-.media-section {background:var(--paper)}
+    h2 {
+      color: var(--blue);
+      font-size: clamp(28px,4vw,40px);
+      line-height: 1.15;
+      margin: 10px 0;
+    }
 
-.section-head {
-  max-width:680px;
-  margin-bottom:34px;
-}
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0;
+    }
 
-h2 {
-  color:var(--blue);
-  font-size:clamp(30px,4vw,43px);
-  line-height:1.12;
-  letter-spacing:-.04em;
-  margin:10px 0 14px;
-}
+    .media-section {
+      padding: 75px 0;
+      background: var(--paper);
+      min-height: 55vh;
+    }
 
-.feature-panel {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:26px;
-  box-shadow:var(--shadow);
-}
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
 
-.gallery-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-}
+    .feature-panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
 
-.gallery-item {
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:white;
-  box-shadow:0 10px 28px rgba(10,47,102,.055);
-  transition:transform .22s ease,box-shadow .22s ease;
-}
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 18px;
+    }
 
-.gallery-item:hover {
-  transform:translateY(-4px);
-  box-shadow:var(--shadow);
-}
+    .gallery-item {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+      transition: transform .25s,box-shadow .25s;
+    }
 
-.gallery-item img {
-  width:100%;
-  height:250px;
-  object-fit:cover;
-  display:block;
-  transition:transform .35s ease;
-}
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(9,43,98,.12);
+    }
 
-.gallery-item:hover img {
-  transform:scale(1.025);
-}
+    .gallery-photo-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
 
-.gallery-item p {
-  padding:12px 15px;
-  margin:0;
-  color:var(--muted);
-  font-size:14px;
-}
+    .gallery-item img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s;
+    }
 
-.hint {
-  color:var(--muted);
-  font-size:14px;
-  margin:10px 0;
-  grid-column:1/-1;
-}
+    .gallery-photo-button:hover img {
+      transform: scale(1.035);
+    }
 
-.loading {
-  text-align:center;
-  padding:35px 10px;
-  color:var(--muted);
-}
+    .gallery-item p {
+      padding: 12px 15px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
-footer {
-  background:#061a3b;
-  color:#c8d4e7;
-  padding:25px 0;
-  font-size:13px;
-  border-top:4px solid var(--red);
-}
+    .hint {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 15px 0;
+      grid-column: 1/-1;
+    }
 
-.footer-inner {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
+    footer {
+      background: #061a3b;
+      color: #c8d4e7;
+      padding: 25px 0;
+      font-size: 13px;
+    }
 
-@media(max-width:800px) {
-  .nav {
-    padding:14px 0;
-    align-items:center;
-    flex-direction:column;
-    gap:12px;
-  }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-  nav {
-    width:100%;
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:5px 16px;
-    padding:4px 0 8px;
-  }
+    /* Fenêtre d'agrandissement des photos */
 
-  .nav-cta {display:none}
+    .gallery-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,.94);
+      align-items: center;
+      justify-content: center;
+      padding: 55px 20px 30px;
+    }
 
-  .gallery-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
+    .gallery-lightbox.active {
+      display: flex;
+    }
 
-  section {padding:60px 0}
-}
+    .lightbox-content {
+      max-width: 1100px;
+      width: 100%;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
 
-@media(max-width:480px) {
-  .wrap {width:calc(100% - 28px)}
+    .gallery-lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 15px 50px rgba(0,0,0,.5);
+    }
 
-  .brand {font-size:13px}
+    .lightbox-caption {
+      color: white;
+      text-align: center;
+      font-size: 14px;
+    }
 
-  .brand small {font-size:9px}
+    .lightbox-close {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.14);
+      color: white;
+      font-size: 32px;
+      cursor: pointer;
+    }
 
-  .gallery-grid {grid-template-columns:1fr}
+    .lightbox-close:hover {
+      background: var(--red);
+    }
 
-  .gallery-item img {height:240px}
+    @media(max-width:850px) {
+      .nav {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
 
-  .feature-panel {padding:15px}
+      nav {
+        width: 100%;
+        overflow-x: auto;
+        gap: 17px;
+        padding-bottom: 5px;
+        white-space: nowrap;
+      }
 
-  .footer-inner {
-    flex-direction:column;
-    align-items:flex-start;
-  }
-}
+      .nav-cta { display: none; }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
-  }
-}
-</style>
+      .gallery-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+    }
+
+    @media(max-width:520px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item img {
+        height: 250px;
+      }
+
+      .feature-panel {
+        padding: 14px;
+      }
+
+      .gallery-lightbox img {
+        max-height: 75vh;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -334,7 +388,6 @@ footer {
 
 <header>
   <div class="wrap nav">
-
     <a class="brand" href="index.html" aria-label="Accueil">
       <span class="mark">RM</span>
       <span>
@@ -355,7 +408,6 @@ footer {
     </nav>
 
     <a class="nav-cta" href="contact.html">Informations</a>
-
   </div>
 </header>
 
@@ -364,7 +416,7 @@ footer {
   <section class="page-banner">
     <div class="wrap">
       <div class="kicker">Rency Inson Michel</div>
-      <h1>Galerie</h1>
+      <h1>Galerie photos</h1>
       <p class="lead">Grande-Rivière-du-Nord et Bahon</p>
     </div>
   </section>
@@ -374,22 +426,17 @@ footer {
 
       <div class="section-head">
         <div class="kicker">Photographies</div>
-        <h2>Galerie photos</h2>
+        <h2>Nos moments en images</h2>
         <p class="lead">
           Découvrez les photos publiées par l’administration du site.
+          Cliquez sur une photo pour l’ouvrir en grand format.
         </p>
       </div>
 
       <div class="feature-panel">
-
-        <div
-          aria-live="polite"
-          class="gallery-grid"
-          id="galleryGrid"
-        >
-          <p class="loading">Chargement des photos...</p>
+        <div class="gallery-grid" id="galleryGrid" aria-live="polite">
+          <p class="hint">Chargement des photos...</p>
         </div>
-
       </div>
 
     </div>
@@ -400,119 +447,203 @@ footer {
 <footer>
   <div class="wrap footer-inner">
     <div>
-      © <span id="year"></span> Rency Inson Michel — Grande-Rivière-du-Nord et Bahon
+      © <span id="year"></span> Rency Inson Michel —
+      Grande-Rivière-du-Nord et Bahon
     </div>
     <div>Site de présentation et d'information publique</div>
   </div>
 </footer>
 
+<!-- Fenêtre pour afficher les photos en grand -->
+
+<div
+  class="gallery-lightbox"
+  id="galleryLightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Photo agrandie"
+  aria-hidden="true"
+>
+  <button
+    type="button"
+    class="lightbox-close"
+    id="closeLightbox"
+    aria-label="Fermer"
+  >&times;</button>
+
+  <div class="lightbox-content">
+    <img id="lightboxImage" src="" alt="Photo agrandie">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 </script>
 
 <script type="module">
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+  import {
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  } from "./supabase-config.js";
 
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-import {
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-} from "./supabase-config.js";
+  const galleryGrid = document.getElementById("galleryGrid");
+  const lightbox = document.getElementById("galleryLightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const closeButton = document.getElementById("closeLightbox");
 
-const galleryGrid = document.getElementById("galleryGrid");
+  let previousFocus = null;
 
-// Connexion à Supabase
-const db = createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+  function openLightbox(url, caption) {
+    previousFocus = document.activeElement;
+    lightboxImage.src = url;
+    lightboxImage.alt = caption || "Photo agrandie";
+    lightboxCaption.textContent = caption || "";
+    lightbox.classList.add("active");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeButton.focus();
+  }
 
-// Chargement des photos publiées
-async function loadGallery() {
+  function closeLightbox() {
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxImage.src = "";
+    lightboxCaption.textContent = "";
+    document.body.style.overflow = "";
 
-  galleryGrid.innerHTML =
-    '<p class="loading">Chargement des photos...</p>';
-
-  try {
-
-    const { data: photos, error } = await db
-      .from("gallery_photos")
-      .select("id,file_path,caption")
-      .eq("is_published", true);
-
-    if (error) throw error;
-
-    galleryGrid.innerHTML = "";
-
-    if (!photos || photos.length === 0) {
-
-      galleryGrid.innerHTML =
-        '<p class="hint">Aucune photo publiée pour le moment.</p>';
-
-      return;
+    if (previousFocus && typeof previousFocus.focus === "function") {
+      previousFocus.focus();
     }
+  }
 
-    photos.forEach(photo => {
+  closeButton.addEventListener("click", closeLightbox);
 
-      if (!photo.file_path) return;
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
 
-      // Récupération de l'adresse publique de la photo
-      const { data } = db.storage
-        .from("site-gallery")
-        .getPublicUrl(photo.file_path);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && lightbox.classList.contains("active")) {
+      closeLightbox();
+    }
+  });
 
-      if (!data || !data.publicUrl) return;
+  function showGalleryMessage(message) {
+    galleryGrid.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = message;
+    galleryGrid.appendChild(p);
+  }
 
-      const item = document.createElement("article");
-      item.className = "gallery-item";
+  async function loadGallery(db) {
+    showGalleryMessage("Chargement des photos...");
 
-      const img = document.createElement("img");
-      img.src = data.publicUrl;
-      img.alt = photo.caption || "Photo de la galerie";
-      img.loading = "lazy";
+    try {
+      const { data: photos, error } = await db
+        .from("gallery_photos")
+        .select("id,file_path,caption")
+        .eq("is_published", true)
+        .order("created_at", { ascending: false });
 
-      img.onerror = () => {
-        console.error("Image impossible à afficher :", photo.file_path);
-        item.remove();
-      };
+      if (error) throw error;
 
-      item.appendChild(img);
+      galleryGrid.innerHTML = "";
 
-      if (photo.caption) {
-        const caption = document.createElement("p");
-        caption.textContent = photo.caption;
-        item.appendChild(caption);
+      if (!photos || photos.length === 0) {
+        showGalleryMessage("Aucune photo publiée pour le moment.");
+        return;
       }
 
-      galleryGrid.appendChild(item);
+      photos.forEach((photo) => {
+        const { data } = db.storage
+          .from("site-gallery")
+          .getPublicUrl(photo.file_path);
 
-    });
+        const imageUrl = data?.publicUrl;
 
-    if (!galleryGrid.children.length) {
-      galleryGrid.innerHTML =
-        '<p class="hint">Aucune photo disponible pour le moment.</p>';
+        if (!imageUrl) return;
+
+        const item = document.createElement("article");
+        item.className = "gallery-item";
+
+        const photoButton = document.createElement("button");
+        photoButton.type = "button";
+        photoButton.className = "gallery-photo-button";
+        photoButton.setAttribute(
+          "aria-label",
+          "Ouvrir la photo en grand format"
+        );
+
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = photo.caption || "Photo de la galerie";
+        img.loading = "lazy";
+
+        img.addEventListener("error", () => {
+          item.remove();
+
+          if (!galleryGrid.querySelector(".gallery-item")) {
+            showGalleryMessage(
+              "Les photos ne peuvent pas être affichées. Vérifiez le bucket site-gallery."
+            );
+          }
+        });
+
+        photoButton.addEventListener("click", () => {
+          openLightbox(imageUrl, photo.caption || "");
+        });
+
+        photoButton.appendChild(img);
+        item.appendChild(photoButton);
+
+        if (photo.caption) {
+          const caption = document.createElement("p");
+          caption.textContent = photo.caption;
+          item.appendChild(caption);
+        }
+
+        galleryGrid.appendChild(item);
+      });
+
+      if (!galleryGrid.querySelector(".gallery-item")) {
+        showGalleryMessage("Aucune photo disponible pour le moment.");
+      }
+
+    } catch (error) {
+      console.error("Erreur de chargement de la galerie :", error);
+
+      showGalleryMessage(
+        "Impossible de charger les photos. Vérifiez la configuration Supabase et les autorisations de la galerie."
+      );
+    }
+  }
+
+  try {
+    if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+      throw new Error("Configuration Supabase manquante.");
     }
 
-  } catch (error) {
-
-    console.error(
-      "Erreur de chargement de la galerie :",
-      error
+    const db = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
     );
 
-    galleryGrid.innerHTML =
-      '<p class="hint">Impossible de charger les photos. Vérifiez la configuration Supabase et les autorisations de la galerie.</p>';
+    await loadGallery(db);
 
+  } catch (error) {
+    console.error("Connexion Supabase impossible :", error);
+
+    showGalleryMessage(
+      "Connexion à la galerie impossible. Vérifiez supabase-config.js."
+    );
   }
-}
-
-// Lancement du chargement
-if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
-  loadGallery();
-} else {
-  galleryGrid.innerHTML =
-    '<p class="hint">Configuration Supabase introuvable. Vérifiez supabase-config.js.</p>';
-}
-
 </script>
 
 </body>
