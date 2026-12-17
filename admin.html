@@ -50,6 +50,7 @@ input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1457a61a}
 .hidden{display:none!important}
 footer{padding:20px 4px;color:var(--muted);font-size:12px;text-align:center}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{padding:15px;gap:14px}.brand{padding-bottom:12px}.sidebar nav{display:flex;overflow:auto}.nav-label,.sidebar-bottom{display:none}nav a{white-space:nowrap}.grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}main{padding:22px 16px 40px}}
+@media(max-width:700px){#sloganList>div{grid-template-columns:1fr!important}#sloganList>div>label{margin:2px 0}#sloganList>div>div{justify-content:flex-start}}
 @media(max-width:560px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section{padding:18px}.account{width:100%;justify-content:space-between}}
 </style>
 </head>
@@ -74,6 +75,7 @@ footer{padding:20px 4px;color:var(--muted);font-size:12px;text-align:center}
     <nav>
       <a class="active" href="#dashboard"><span>▦</span>Vue d’ensemble</a>
       <a href="#content"><span>✎</span>Modifier les pages</a>
+      <a href="#slogans"><span>✦</span>Gestion des slogans</a>
       <a href="#photos"><span>▧</span>Publier des photos</a>
       <a href="#videos"><span>▶</span>Vidéos YouTube</a>
     </nav>
@@ -100,6 +102,24 @@ footer{padding:20px 4px;color:var(--muted);font-size:12px;text-align:center}
       <div class="actions"><button type="button" id="saveContent" class="btn btn-red">Enregistrer les modifications</button><button id="reloadContent" class="btn btn-light">Recharger la rubrique</button></div>
       <p class="help">Utilisez les boutons pour mettre le texte en gras, italique, souligné, créer des listes, des titres et des liens. N’insérez que du contenu vérifié et des liens fiables.</p>
     </section>
+
+    <section class="section" id="slogans">
+      <div class="section-head"><div><h2>Gestion des slogans</h2><p>Ajoutez, modifiez, activez, désactivez ou supprimez les slogans affichés sur le site.</p></div></div>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="newSlogan">Nouveau slogan</label>
+          <input id="newSlogan" maxlength="220" placeholder="Ex. Ensemble, construisons Grande-Rivière-du-Nord et Bahon.">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="addSlogan" class="btn btn-red">Ajouter le slogan</button>
+        <button type="button" id="reloadSlogans" class="btn btn-light">Actualiser la liste</button>
+      </div>
+      <div id="sloganStatus" class="notice" style="margin-top:16px">Chargement des slogans…</div>
+      <div id="sloganList" style="display:grid;gap:10px"></div>
+      <p class="help">Les slogans sont enregistrés dans Supabase, dans la table <b>site_slogans</b>. La barre publique devra lire cette même table pour afficher les slogans sur les pages du site.</p>
+    </section>
+
     <section class="section" id="photos">
       <div class="section-head"><div><h2>Publier des photos</h2><p>Sélectionnez des images depuis votre ordinateur et ajoutez une légende.</p></div></div>
       <div class="form-grid">
@@ -164,7 +184,7 @@ try {
   supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const { data, error } = await supabase.auth.getSession();
   if (error) throw error;
-  if (data.session) { showApp(data.session.user); await loadContent(); }
+  if (data.session) { showApp(data.session.user); await loadContent(); await loadSlogans(); }
   else showStatus(loginStatus, "Configuration chargée. Connectez-vous avec votre compte administrateur.", "success");
 } catch (error) {
   showLogin(friendlyError(error), "error");
@@ -181,6 +201,7 @@ $("login").addEventListener("click", async () => {
     if (error) throw error;
     showApp(data.user);
     await loadContent();
+    await loadSlogans();
     showStatus(appStatus, "Connexion réussie. Votre session est active.", "success");
     $("password").value = "";
   } catch (error) {
@@ -215,6 +236,142 @@ $("upload").addEventListener("click", async () => {
   showStatus(appStatus, `${successes} photo(s) publiée(s). ${failures ? failures + " échec(s) : vérifiez le bucket et les politiques Supabase." : ""}`, failures ? "error" : "success");
   $("upload").disabled = false;
 });
+
+
+// Gestion des slogans
+const sloganList = $("sloganList");
+const sloganStatus = $("sloganStatus");
+
+function setSloganStatus(message, type="") {
+  sloganStatus.textContent = message;
+  sloganStatus.className = "notice" + (type ? " " + type : "");
+}
+
+async function loadSlogans() {
+  if (!supabase) return setSloganStatus("Connexion Supabase indisponible.", "error");
+  setSloganStatus("Chargement des slogans…");
+
+  const { data, error } = await supabase
+    .from("site_slogans")
+    .select("id,slogan,is_active,display_order")
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    sloganList.innerHTML = "";
+    return setSloganStatus("Impossible de charger les slogans : " + error.message, "error");
+  }
+
+  sloganList.innerHTML = "";
+  if (!data || data.length === 0) {
+    return setSloganStatus("Aucun slogan enregistré. Ajoutez votre premier slogan.");
+  }
+
+  data.forEach(item => {
+    const row = document.createElement("div");
+    row.style.cssText = "display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff";
+
+    const field = document.createElement("input");
+    field.type = "text";
+    field.maxLength = 220;
+    field.value = item.slogan || "";
+    field.setAttribute("aria-label", "Texte du slogan");
+
+    const activeLabel = document.createElement("label");
+    activeLabel.style.cssText = "display:flex;gap:6px;align-items:center;font-size:12px;white-space:nowrap";
+    const active = document.createElement("input");
+    active.type = "checkbox";
+    active.checked = !!item.is_active;
+    active.style.width = "auto";
+    activeLabel.append(active, document.createTextNode("Actif"));
+
+    const buttons = document.createElement("div");
+    buttons.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
+
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "btn btn-blue";
+    save.textContent = "Enregistrer";
+    save.addEventListener("click", async () => {
+      const slogan = field.value.trim();
+      if (!slogan) return setSloganStatus("Le texte du slogan ne peut pas être vide.", "error");
+      save.disabled = true;
+      const { error: updateError } = await supabase
+        .from("site_slogans")
+        .update({ slogan, is_active: active.checked })
+        .eq("id", item.id);
+      save.disabled = false;
+      if (updateError) return setSloganStatus("Modification impossible : " + updateError.message, "error");
+      setSloganStatus("Slogan modifié avec succès.", "success");
+      await loadSlogans();
+    });
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn btn-light";
+    remove.textContent = "Supprimer";
+    remove.addEventListener("click", async () => {
+      if (!confirm("Voulez-vous vraiment supprimer ce slogan ?")) return;
+      remove.disabled = true;
+      const { error: deleteError } = await supabase
+        .from("site_slogans")
+        .delete()
+        .eq("id", item.id);
+      if (deleteError) {
+        remove.disabled = false;
+        return setSloganStatus("Suppression impossible : " + deleteError.message, "error");
+      }
+      setSloganStatus("Slogan supprimé.", "success");
+      await loadSlogans();
+    });
+
+    buttons.append(save, remove);
+    row.append(field, activeLabel, buttons);
+    sloganList.append(row);
+  });
+
+  setSloganStatus(data.length + " slogan(s) chargé(s).", "success");
+}
+
+$("addSlogan").addEventListener("click", async () => {
+  const input = $("newSlogan");
+  const slogan = input.value.trim();
+  if (!slogan) return setSloganStatus("Écrivez un slogan avant de l’ajouter.", "error");
+
+  const button = $("addSlogan");
+  button.disabled = true;
+
+  const { data: lastItems, error: orderError } = await supabase
+    .from("site_slogans")
+    .select("display_order")
+    .order("display_order", { ascending: false })
+    .limit(1);
+
+  if (orderError) {
+    button.disabled = false;
+    return setSloganStatus("Impossible de préparer l’ajout : " + orderError.message, "error");
+  }
+
+  const nextOrder = lastItems && lastItems.length
+    ? (lastItems[0].display_order || 0) + 1
+    : 1;
+
+  const { error } = await supabase.from("site_slogans").insert({
+    slogan,
+    is_active: true,
+    display_order: nextOrder
+  });
+
+  button.disabled = false;
+  if (error) return setSloganStatus("Ajout impossible : " + error.message, "error");
+
+  input.value = "";
+  setSloganStatus("Nouveau slogan ajouté.", "success");
+  await loadSlogans();
+});
+
+$("reloadSlogans").addEventListener("click", loadSlogans);
+
 
 $("addVideo").addEventListener("click", async () => {
   let id = "";
