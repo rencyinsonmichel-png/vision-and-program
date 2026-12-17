@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord | Administration</title>
+<style>
+:root{--navy:#092b62;--blue:#1457a6;--red:#d62839;--ink:#172033;--muted:#697586;--bg:#f3f6fb;--white:#fff;--line:#e5eaf2;--shadow:0 12px 34px rgba(15,35,70,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}
+.layout{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:var(--navy);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 22px;border-bottom:1px solid #ffffff26}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:20px}
+.brand strong{display:block;font-size:15px}.brand small{color:#c7d5ea}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#a9bdd9;font-weight:800;padding:0 12px}
+nav{display:grid;gap:7px}nav a{color:#dce7f6;text-decoration:none;padding:12px;border-radius:11px;display:flex;gap:12px;align-items:center;font-size:14px}
+nav a.active,nav a:hover{background:#ffffff1c;color:#fff}nav a span{width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff26;padding:18px 8px 0;color:#c7d5ea;font-size:12px;line-height:1.6}
+main{padding:30px 4vw 60px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}
+.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{margin:6px 0;font-size:clamp(25px,3vw,34px);color:var(--navy)}
+.subtitle{margin:0;color:var(--muted);font-size:14px}
+.account{display:flex;align-items:center;gap:12px;background:#fff;padding:9px 12px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.avatar{width:36px;height:36px;border-radius:50%;background:#e8effb;color:var(--navy);display:grid;place-items:center;font-weight:800}
+.account small{display:block;color:var(--muted)}.account strong{font-size:13px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750}
+.btn-red{background:var(--red);color:white}.btn-blue{background:var(--navy);color:white}.btn-light{background:#edf2fa;color:var(--navy)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.notice{padding:13px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:22px;font-size:13px;color:var(--muted)}
+.notice.error{background:#fff1f2;border-color:#fecdd3;color:#9f1239}.notice.success{background:#effaf3;border-color:#bbf7d0;color:#166534}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 28px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.stat-icon{width:38px;height:38px;border-radius:11px;background:#edf3fc;display:grid;place-items:center;font-size:18px}
+.stat strong{display:block;color:var(--navy);font-size:28px;margin-top:12px}
+.section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);margin:18px 0;scroll-margin-top:20px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}
+h2{margin:0;color:var(--navy);font-size:20px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:750;color:#344054}
+input{width:100%;padding:12px 13px;border:1px solid #d6deea;border-radius:10px;outline:none;background:#fff}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1457a61a}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.help{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+.login-wrap{max-width:480px;margin:9vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.login-wrap h2{font-size:23px;margin-bottom:8px}.login-wrap>p{color:var(--muted);font-size:14px;line-height:1.6}
+.login-fields{display:grid;gap:14px;margin-top:22px}
+.hidden{display:none!important}
+footer{padding:20px 4px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{padding:15px;gap:14px}.brand{padding-bottom:12px}.sidebar nav{display:flex;overflow:auto}.nav-label,.sidebar-bottom{display:none}nav a{white-space:nowrap}.grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}main{padding:22px 16px 40px}}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section{padding:18px}.account{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-wrap">
+  <div class="eyebrow">Espace sécurisé</div>
+  <h2>Administration du site</h2>
+  <p>Connectez-vous avec votre compte administrateur Supabase pour gérer les publications du site.</p>
+  <div id="loginStatus" class="notice">Vérification de la configuration…</div>
+  <div class="login-fields">
+    <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" placeholder="admin@exemple.com"></div>
+    <div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div>
+  </div>
+  <div class="actions"><button id="login" class="btn btn-red">Se connecter</button></div>
+  <p class="help">Ne partagez jamais votre mot de passe ni une clé secrète Supabase.</p>
+</div>
+
+<div id="app" class="layout hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">R</div><div><strong>Administration</strong><small>Rency Inson Michel</small></div></div>
+    <div class="nav-label">MENU PRINCIPAL</div>
+    <nav>
+      <a class="active" href="#dashboard"><span>▦</span>Vue d’ensemble</a>
+      <a href="#content"><span>✎</span>Modifier les pages</a>
+      <a href="#photos"><span>▧</span>Publier des photos</a>
+      <a href="#videos"><span>▶</span>Vidéos YouTube</a>
+    </nav>
+    <div class="sidebar-bottom">Panneau de gestion du site<br>Couleurs officielles : bleu, rouge et blanc.</div>
+  </aside>
+  <main>
+    <header class="topbar" id="dashboard">
+      <div><div class="eyebrow">Espace de gestion</div><h1>Tableau de bord</h1><p class="subtitle">Gérez les contenus publiés sur votre site.</p></div>
+      <div class="account"><div class="avatar">A</div><div><strong id="userEmail">Administrateur</strong><small>Session active</small></div><button id="logout" class="btn btn-light">Déconnexion</button></div>
+    </header>
+    <div id="appStatus" class="notice">Connecté. Vous pouvez gérer les publications.</div>
+    <div class="grid">
+      <article class="stat"><div class="stat-top"><span>Galerie photos</span><span class="stat-icon">▧</span></div><strong>Photos</strong><small>Ajouter des images au site</small></article>
+      <article class="stat"><div class="stat-top"><span>Vidéos</span><span class="stat-icon">▶</span></div><strong>YouTube</strong><small>Ajouter une vidéo par son lien</small></article>
+      <article class="stat"><div class="stat-top"><span>Compte</span><span class="stat-icon">✓</span></div><strong>Connecté</strong><small>Authentification Supabase</small></article>
+    </div>
+    <section class="section" id="content">
+      <div class="section-head"><div><h2>Modifier les pages du site</h2><p>Choisissez une rubrique, modifiez son titre et son texte, puis enregistrez. Les visiteurs verront les changements lorsque la page publique sera connectée.</p></div></div>
+      <div class="form-grid">
+        <div class="field"><label for="contentSection">Rubrique</label><select id="contentSection"><option value="accueil">Accueil</option><option value="biographie">Biographie</option><option value="vision">Vision</option><option value="programme">Programme</option><option value="actualites">Actualités</option><option value="galerie">Galerie</option><option value="videos">Vidéos</option><option value="contact">Contact</option></select></div>
+        <div class="field"><label for="contentTitle">Titre de la rubrique</label><input id="contentTitle" maxlength="180" placeholder="Titre à afficher"></div>
+        <div class="field full"><label>Texte et mise en forme</label><div class="actions" style="margin:0 0 8px"><button type="button" class="btn btn-light" data-cmd="bold"><b>Gras</b></button><button type="button" class="btn btn-light" data-cmd="italic"><i>Italique</i></button><button type="button" class="btn btn-light" data-cmd="underline"><u>Souligné</u></button><button type="button" class="btn btn-light" data-cmd="insertUnorderedList">• Liste</button><button type="button" class="btn btn-light" data-cmd="insertOrderedList">1. Liste numérotée</button><button type="button" class="btn btn-light" data-block="h2">Titre</button><button type="button" class="btn btn-light" data-block="h3">Sous-titre</button><button type="button" class="btn btn-light" data-block="p">Paragraphe</button><button type="button" class="btn btn-light" id="insertLink">Lien</button></div><div id="contentBody" contenteditable="true" role="textbox" aria-multiline="true" style="min-height:220px;border:1px solid #d6deea;border-radius:10px;padding:14px;line-height:1.6;outline-color:#1457a6"></div></div>
+      </div>
+      <div class="actions"><button type="button" id="saveContent" class="btn btn-red">Enregistrer les modifications</button><button id="reloadContent" class="btn btn-light">Recharger la rubrique</button></div>
+      <p class="help">Utilisez les boutons pour mettre le texte en gras, italique, souligné, créer des listes, des titres et des liens. N’insérez que du contenu vérifié et des liens fiables.</p>
+    </section>
+    <section class="section" id="photos">
+      <div class="section-head"><div><h2>Publier des photos</h2><p>Sélectionnez des images depuis votre ordinateur et ajoutez une légende.</p></div></div>
+      <div class="form-grid">
+        <div class="field full"><label for="photosInput">Fichiers image</label><input id="photosInput" type="file" accept="image/*" multiple></div>
+        <div class="field full"><label for="caption">Légende (facultatif)</label><input id="caption" maxlength="120" placeholder="Description des photos"></div>
+      </div>
+      <div class="actions"><button id="upload" class="btn btn-red">Publier les photos</button></div>
+      <p class="help">Le stockage Supabase doit contenir un bucket nommé <b>site-gallery</b> et les règles d’accès nécessaires.</p>
+    </section>
+    <section class="section" id="videos">
+      <div class="section-head"><div><h2>Ajouter une vidéo YouTube</h2><p>Collez le lien public de la vidéo à afficher sur le site.</p></div></div>
+      <div class="form-grid">
+        <div class="field full"><label for="youtube">Lien YouTube</label><input id="youtube" type="url" placeholder="https://www.youtube.com/watch?v=xxxxxxxxxxx"></div>
+        <div class="field full"><label for="videoTitle">Titre (facultatif)</label><input id="videoTitle" maxlength="120" placeholder="Titre de la vidéo"></div>
+      </div>
+      <div class="actions"><button id="addVideo" class="btn btn-blue">Publier la vidéo</button></div>
+      <p class="help">La table <b>youtube_videos</b> doit exister et autoriser l’insertion pour les administrateurs.</p>
+    </section>
+    <footer>Administration du site • Protégez vos identifiants de connexion.</footer>
+  </main>
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+
+const $ = (id) => document.getElementById(id);
+const loginScreen = $("loginScreen"), app = $("app");
+const loginStatus = $("loginStatus"), appStatus = $("appStatus");
+let supabase = null;
+
+// Déclarées avant toute tentative de chargement de session.
+const sectionSelect = $("contentSection");
+const contentTitles = {accueil:"Accueil",biographie:"Biographie",vision:"Vision",programme:"Programme",actualites:"Actualités",galerie:"Galerie",videos:"Vidéos",contact:"Contact"};
+
+function showStatus(el, message, type="") {
+  el.textContent = message;
+  el.className = "notice" + (type ? " " + type : "");
+}
+function showApp(user) {
+  loginScreen.classList.add("hidden");
+  app.classList.remove("hidden");
+  $("userEmail").textContent = user?.email || "Administrateur";
+}
+function showLogin(message, type="") {
+  app.classList.add("hidden");
+  loginScreen.classList.remove("hidden");
+  if (message) showStatus(loginStatus, message, type);
+}
+function friendlyError(error) {
+  const msg = error?.message || "Une erreur inconnue est survenue.";
+  if (/Invalid login credentials/i.test(msg)) return "E-mail ou mot de passe incorrect. Vérifiez vos identifiants Supabase.";
+  if (/Email not confirmed/i.test(msg)) return "Votre adresse e-mail n’est pas encore confirmée dans Supabase.";
+  return "Erreur : " + msg;
+}
+
+try {
+  if (!SUPABASE_URL || !SUPABASE_URL.startsWith("https://") || SUPABASE_URL.includes("/rest/v1") ||
+      !SUPABASE_PUBLISHABLE_KEY || SUPABASE_PUBLISHABLE_KEY.length < 20) {
+    throw new Error("Vérifiez le Project URL et la Publishable key dans supabase-config.js.");
+  }
+  supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  if (data.session) { showApp(data.session.user); await loadContent(); }
+  else showStatus(loginStatus, "Configuration chargée. Connectez-vous avec votre compte administrateur.", "success");
+} catch (error) {
+  showLogin(friendlyError(error), "error");
+}
+
+$("login").addEventListener("click", async () => {
+  if (!supabase) return;
+  const email = $("email").value.trim(), password = $("password").value;
+  if (!email || !password) return showStatus(loginStatus, "Entrez votre adresse e-mail et votre mot de passe.", "error");
+  $("login").disabled = true;
+  showStatus(loginStatus, "Connexion en cours…");
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    showApp(data.user);
+    await loadContent();
+    showStatus(appStatus, "Connexion réussie. Votre session est active.", "success");
+    $("password").value = "";
+  } catch (error) {
+    showStatus(loginStatus, friendlyError(error), "error");
+  } finally {
+    $("login").disabled = false;
+  }
+});
+$("logout").addEventListener("click", async () => {
+  if (!supabase) return;
+  const { error } = await supabase.auth.signOut();
+  if (error) showStatus(appStatus, friendlyError(error), "error");
+  else showLogin("Vous êtes déconnecté.", "success");
+});
+
+$("upload").addEventListener("click", async () => {
+  const files = [...$("photosInput").files];
+  if (!files.length) return showStatus(appStatus, "Choisissez au moins une photo.", "error");
+  $("upload").disabled = true;
+  let successes = 0, failures = 0;
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) { failures++; continue; }
+    const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+    const path = Date.now() + "-" + crypto.randomUUID() + "-" + safe;
+    const { error: uploadError } = await supabase.storage.from("site-gallery").upload(path, file, { upsert: false });
+    if (uploadError) { failures++; continue; }
+    const { error: dbError } = await supabase.from("gallery_photos").insert({
+      file_path: path, caption: $("caption").value.trim(), is_published: true
+    });
+    if (dbError) failures++; else successes++;
+  }
+  showStatus(appStatus, `${successes} photo(s) publiée(s). ${failures ? failures + " échec(s) : vérifiez le bucket et les politiques Supabase." : ""}`, failures ? "error" : "success");
+  $("upload").disabled = false;
+});
+
+$("addVideo").addEventListener("click", async () => {
+  let id = "";
+  try {
+    const url = new URL($("youtube").value.trim());
+    if (url.hostname === "youtu.be") id = url.pathname.slice(1);
+    else if (url.hostname.endsWith("youtube.com")) id = url.searchParams.get("v") || url.pathname.split("/")[2] || "";
+  } catch {}
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return showStatus(appStatus, "Lien YouTube invalide. Collez un lien de vidéo YouTube standard.", "error");
+  $("addVideo").disabled = true;
+  const { error } = await supabase.from("youtube_videos").insert({
+    youtube_id: id, title: $("videoTitle").value.trim(), is_published: true
+  });
+  showStatus(appStatus, error ? "Publication impossible : " + error.message : "Vidéo publiée avec succès.", error ? "error" : "success");
+  $("addVideo").disabled = false;
+});
+
+// Éditeur des huit rubriques du site
+async function loadContent(){
+  if(!supabase) return;
+  const key=sectionSelect.value;
+  showStatus(appStatus,"Chargement du contenu…");
+  const {data,error}=await supabase.from("site_content").select("title,body_html").eq("section_key",key).maybeSingle();
+  if(error){showStatus(appStatus,"Impossible de charger : "+error.message,"error");return;}
+  $("contentTitle").value=data?.title||contentTitles[key];
+  $("contentBody").innerHTML=data?.body_html||"";
+  showStatus(appStatus,"Rubrique prête à être modifiée.","success");
+}
+sectionSelect.addEventListener("change",loadContent);
+$("reloadContent").addEventListener("click",loadContent);
+$("saveContent").addEventListener("click", async (event) => {
+  event.preventDefault();
+  const button = $("saveContent");
+  if (!supabase) {
+    showStatus(appStatus, "La connexion Supabase n’est pas active. Déconnectez-vous puis reconnectez-vous.", "error");
+    return;
+  }
+  const key = sectionSelect.value;
+  const title = $("contentTitle").value.trim();
+  const body = $("contentBody").innerHTML;
+  if (!title) {
+    showStatus(appStatus, "Ajoutez un titre avant d’enregistrer.", "error");
+    $("contentTitle").focus();
+    return;
+  }
+  button.disabled = true;
+  showStatus(appStatus, "Enregistrement en cours…");
+  try {
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!sessionData.session) throw new Error("Votre session a expiré. Reconnectez-vous.");
+    const { error } = await supabase.from("site_content").upsert(
+      { section_key: key, title, body_html: body, updated_at: new Date().toISOString() },
+      { onConflict: "section_key" }
+    );
+    if (error) throw error;
+    showStatus(appStatus, "Modifications enregistrées dans Supabase.", "success");
+  } catch (error) {
+    showStatus(appStatus, "Échec de l’enregistrement : " + (error?.message || String(error)), "error");
+  } finally {
+    button.disabled = false;
+  }
+});
+document.querySelectorAll("[data-cmd]").forEach(btn=>btn.addEventListener("click",()=>{ $("contentBody").focus(); document.execCommand(btn.dataset.cmd,false,null); }));
+document.querySelectorAll("[data-block]").forEach(btn=>btn.addEventListener("click",()=>{ $("contentBody").focus(); document.execCommand("formatBlock",false,btn.dataset.block); }));
+$("insertLink").addEventListener("click",()=>{const url=prompt("Collez l’adresse du lien (https://…)");if(url&&/^https?:\/\//i.test(url)){ $("contentBody").focus();document.execCommand("createLink",false,url); }});
+document.querySelectorAll("nav a").forEach(link => link.addEventListener("click", () => {
+  document.querySelectorAll("nav a").forEach(item => item.classList.remove("active"));
+  link.classList.add("active");
+}));
+</script>
+</body>
+</html>
