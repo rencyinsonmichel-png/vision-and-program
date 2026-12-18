@@ -308,6 +308,17 @@ footer { border-top: 4px solid var(--red); }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }
 
+
+/* Photos insérées depuis le tableau de bord — biographie */
+.bio-photo{max-width:100%;box-sizing:border-box}
+.bio-photo img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:14px;box-shadow:0 10px 28px rgba(10,47,102,.12)}
+.bio-photo figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px;font-style:italic}
+.bio-photo--left{float:left;width:min(42%,340px);margin:8px 24px 16px 0}
+.bio-photo--right{float:right;width:min(42%,340px);margin:8px 0 16px 24px}
+.bio-photo--center{clear:both;width:min(100%,680px);margin:26px auto}
+.about-grid:after{content:"";display:block;clear:both}
+@media(max-width:700px){.bio-photo--left,.bio-photo--right{float:none;width:min(100%,520px);margin:20px auto}.bio-photo--center{width:100%}}
+
 </style></head><body><div class="topline"></div>
 <header><div class="wrap nav">
 <a class="brand" href="index.html" aria-label="Accueil"><span class="mark">RM</span><span>RENCY INSON MICHEL<small>GRANDE-RIVIÈRE-DU-NORD</small></span></a>
@@ -442,7 +453,7 @@ footer { border-top: 4px solid var(--red); }
 
     const sectionMap = {
       accueil: {id:"accueil", host:".hero-grid > div:first-child"},
-      biographie: {id:"biographie", host:".wrap"},
+      biographie: {id:"biographie", host:".about-grid"},
       vision: {id:"engagements", host:".wrap"},
       programme: {id:"engagements", host:".wrap"},
       actualites: {id:"actualites", host:".wrap"},
@@ -460,9 +471,15 @@ footer { border-top: 4px solid var(--red); }
           const cfg=sectionMap[row.section_key]; if(!cfg) return;
           const root=document.getElementById(cfg.id); if(!root) return;
           const host=root.querySelector(cfg.host); if(!host) return;
-          let block=host.querySelector('[data-cms-section="'+row.section_key+'"]');
-          if(!block){ block=document.createElement("div"); block.dataset.cmsSection=row.section_key; block.style.marginTop="18px"; host.appendChild(block); }
-          block.innerHTML=(row.title?'<h3 style="color:inherit">'+escapeHtml(row.title)+'</h3>':"")+(row.body_html||"");
+          if (row.section_key === "biographie") {
+            // Le contenu administré remplace le texte provisoire et conserve
+            // l’ordre exact des paragraphes et des photos insérées.
+            host.innerHTML = row.body_html || "";
+          } else {
+            let block=host.querySelector('[data-cms-section="'+row.section_key+'"]');
+            if(!block){ block=document.createElement("div"); block.dataset.cmsSection=row.section_key; block.style.marginTop="18px"; host.appendChild(block); }
+            block.innerHTML=(row.title?'<h3 style="color:inherit">'+escapeHtml(row.title)+'</h3>':"")+(row.body_html||"");
+          }
         });
       } else {
         setChatStatus("Chat indisponible : configuration Supabase manquante.", true);

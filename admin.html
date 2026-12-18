@@ -42,6 +42,7 @@ h2{margin:0;color:var(--navy);font-size:20px}.section-head p{margin:6px 0 0;colo
 label{font-size:13px;font-weight:750;color:#344054}
 input{width:100%;padding:12px 13px;border:1px solid #d6deea;border-radius:10px;outline:none;background:#fff}
 input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1457a61a}
+#contentBody figure{margin:18px 0;max-width:100%}#contentBody figure img{max-width:100%;height:auto;border-radius:12px;display:block}#contentBody figure figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:7px}#contentBody figure.bio-photo--left{float:left;width:min(42%,320px);margin:8px 22px 16px 0}#contentBody figure.bio-photo--right{float:right;width:min(42%,320px);margin:8px 0 16px 22px}#contentBody figure.bio-photo--center{clear:both;width:min(100%,620px);margin:22px auto}#contentBody:after{content:"";display:block;clear:both}
 .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .help{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0 0}
 .login-wrap{max-width:480px;margin:9vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
@@ -97,10 +98,10 @@ footer{padding:20px 4px;color:var(--muted);font-size:12px;text-align:center}
       <div class="form-grid">
         <div class="field"><label for="contentSection">Rubrique</label><select id="contentSection"><option value="accueil">Accueil</option><option value="biographie">Biographie</option><option value="vision">Vision</option><option value="programme">Programme</option><option value="actualites">Actualités</option><option value="galerie">Galerie</option><option value="videos">Vidéos</option><option value="contact">Contact</option></select></div>
         <div class="field"><label for="contentTitle">Titre de la rubrique</label><input id="contentTitle" maxlength="180" placeholder="Titre à afficher"></div>
-        <div class="field full"><label>Texte et mise en forme</label><div class="actions" style="margin:0 0 8px"><button type="button" class="btn btn-light" data-cmd="bold"><b>Gras</b></button><button type="button" class="btn btn-light" data-cmd="italic"><i>Italique</i></button><button type="button" class="btn btn-light" data-cmd="underline"><u>Souligné</u></button><button type="button" class="btn btn-light" data-cmd="insertUnorderedList">• Liste</button><button type="button" class="btn btn-light" data-cmd="insertOrderedList">1. Liste numérotée</button><button type="button" class="btn btn-light" data-block="h2">Titre</button><button type="button" class="btn btn-light" data-block="h3">Sous-titre</button><button type="button" class="btn btn-light" data-block="p">Paragraphe</button><button type="button" class="btn btn-light" id="insertLink">Lien</button></div><div id="contentBody" contenteditable="true" role="textbox" aria-multiline="true" style="min-height:220px;border:1px solid #d6deea;border-radius:10px;padding:14px;line-height:1.6;outline-color:#1457a6"></div></div>
+        <div class="field full"><label>Texte et mise en forme</label><div class="actions" style="margin:0 0 8px"><button type="button" class="btn btn-light" data-cmd="bold"><b>Gras</b></button><button type="button" class="btn btn-light" data-cmd="italic"><i>Italique</i></button><button type="button" class="btn btn-light" data-cmd="underline"><u>Souligné</u></button><button type="button" class="btn btn-light" data-cmd="insertUnorderedList">• Liste</button><button type="button" class="btn btn-light" data-cmd="insertOrderedList">1. Liste numérotée</button><button type="button" class="btn btn-light" data-block="h2">Titre</button><button type="button" class="btn btn-light" data-block="h3">Sous-titre</button><button type="button" class="btn btn-light" data-block="p">Paragraphe</button><button type="button" class="btn btn-light" id="insertLink">Lien</button><button type="button" class="btn btn-blue hidden" id="insertBioPhoto">＋ Insérer une photo</button><input type="file" id="bioPhotoInput" accept="image/*" class="hidden"></div><div id="contentBody" contenteditable="true" role="textbox" aria-multiline="true" style="min-height:220px;border:1px solid #d6deea;border-radius:10px;padding:14px;line-height:1.6;outline-color:#1457a6"></div></div>
       </div>
       <div class="actions"><button type="button" id="saveContent" class="btn btn-red">Enregistrer les modifications</button><button id="reloadContent" class="btn btn-light">Recharger la rubrique</button></div>
-      <p class="help">Utilisez les boutons pour mettre le texte en gras, italique, souligné, créer des listes, des titres et des liens. N’insérez que du contenu vérifié et des liens fiables.</p>
+      <p class="help">Utilisez les boutons pour mettre le texte en forme. Dans la rubrique Biographie, placez le curseur à l’endroit voulu puis cliquez sur « Insérer une photo » : l’image sera téléversée dans Supabase et insérée exactement à cet emplacement. Vous pourrez ajouter une légende et choisir son alignement.</p>
     </section>
 
     <section class="section" id="slogans">
@@ -387,6 +388,102 @@ $("addVideo").addEventListener("click", async () => {
   });
   showStatus(appStatus, error ? "Publication impossible : " + error.message : "Vidéo publiée avec succès.", error ? "error" : "success");
   $("addVideo").disabled = false;
+});
+
+// Insertion de photos dans le texte de la biographie
+let savedBioRange = null;
+const insertBioPhoto = $("insertBioPhoto");
+const bioPhotoInput = $("bioPhotoInput");
+
+function updateBioPhotoButton(){
+  const isBio = sectionSelect.value === "biographie";
+  insertBioPhoto.classList.toggle("hidden", !isBio);
+}
+sectionSelect.addEventListener("change", updateBioPhotoButton);
+updateBioPhotoButton();
+
+insertBioPhoto.addEventListener("click", () => {
+  if (sectionSelect.value !== "biographie") return;
+  const editor = $("contentBody");
+  editor.focus();
+  const selection = window.getSelection();
+  if (selection && selection.rangeCount) savedBioRange = selection.getRangeAt(0).cloneRange();
+  bioPhotoInput.click();
+});
+
+bioPhotoInput.addEventListener("change", async () => {
+  const file = bioPhotoInput.files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    showStatus(appStatus, "Veuillez choisir un fichier image.", "error");
+    bioPhotoInput.value = "";
+    return;
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    showStatus(appStatus, "La photo dépasse 8 Mo. Choisissez une image plus légère.", "error");
+    bioPhotoInput.value = "";
+    return;
+  }
+  if (!supabase) {
+    showStatus(appStatus, "Connexion Supabase indisponible.", "error");
+    bioPhotoInput.value = "";
+    return;
+  }
+  insertBioPhoto.disabled = true;
+  showStatus(appStatus, "Téléversement de la photo de biographie…");
+  try {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+    const path = "biographie/" + Date.now() + "-" + crypto.randomUUID() + "-" + safeName;
+    const { error: uploadError } = await supabase.storage.from("site-gallery").upload(path, file, { upsert: false });
+    if (uploadError) throw uploadError;
+    const { data: publicData } = supabase.storage.from("site-gallery").getPublicUrl(path);
+    const imageUrl = publicData?.publicUrl;
+    if (!imageUrl) throw new Error("Impossible de créer l’adresse publique de la photo.");
+
+    const caption = prompt("Légende de la photo (facultatif) :", "") || "";
+    const alignmentInput = (prompt("Alignement : gauche, droite ou centre", "droite") || "droite").toLowerCase().trim();
+    const alignment = ["gauche","left"].includes(alignmentInput) ? "left"
+      : ["centre","center"].includes(alignmentInput) ? "center" : "right";
+
+    const figure = document.createElement("figure");
+    figure.className = "bio-photo bio-photo--" + alignment;
+    const img = document.createElement("img");
+    img.src = imageUrl;
+    img.alt = caption.trim() || "Photo de la biographie de Rency Inson Michel";
+    img.loading = "lazy";
+    figure.appendChild(img);
+    if (caption.trim()) {
+      const figcaption = document.createElement("figcaption");
+      figcaption.textContent = caption.trim();
+      figure.appendChild(figcaption);
+    }
+
+    const editor = $("contentBody");
+    editor.focus();
+    const selection = window.getSelection();
+    if (savedBioRange && selection) {
+      selection.removeAllRanges();
+      selection.addRange(savedBioRange);
+    }
+    if (selection && selection.rangeCount) {
+      const range = selection.getRangeAt(0);
+      range.deleteContents();
+      range.insertNode(figure);
+      range.setStartAfter(figure);
+      range.collapse(true);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    } else {
+      editor.appendChild(figure);
+    }
+    savedBioRange = null;
+    showStatus(appStatus, "Photo téléversée et insérée. Cliquez sur « Enregistrer les modifications » pour la publier dans la biographie.", "success");
+  } catch (error) {
+    showStatus(appStatus, "Impossible d’insérer la photo : " + (error?.message || String(error)), "error");
+  } finally {
+    insertBioPhoto.disabled = false;
+    bioPhotoInput.value = "";
+  }
 });
 
 // Éditeur des huit rubriques du site
