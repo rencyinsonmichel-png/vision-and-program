@@ -407,6 +407,15 @@ async function loadChatMessages() {
     setChatAdminStatus("Aucun message à modérer.", "success");
     return;
   }
+  const messageIds = data.map(row => row.id);
+  const { data: replies, error: repliesError } = await supabase.from("chat_replies")
+    .select("id,chat_message_id,name,message,created_at")
+    .in("chat_message_id", messageIds)
+    .order("created_at", { ascending: true });
+  if (repliesError) {
+    setChatAdminStatus("Impossible de charger les réponses : " + repliesError.message + ". Exécutez le SQL de configuration des réponses administrateur.", "error");
+    return;
+  }
   data.forEach(row => {
     const card = document.createElement("article");
     card.style.cssText = "border:1px solid #e5eaf2;border-radius:13px;padding:14px;background:#fff;display:grid;gap:9px";
@@ -445,7 +454,67 @@ async function loadChatMessages() {
       if (!chatAdminList.children.length) setChatAdminStatus("Aucun message à modérer.", "success");
     });
     actions.appendChild(remove);
-    card.append(heading, body, actions);
+
+    const replyList = document.createElement("div");
+    replyList.style.cssText = "display:grid;gap:7px;margin-left:18px;padding-left:12px;border-left:3px solid #d62839";
+    (replies || []).filter(reply => reply.chat_message_id === row.id).forEach(reply => {
+      const replyBox = document.createElement("div");
+      replyBox.style.cssText = "background:#f5f7fb;border-radius:9px;padding:10px;font-size:13px";
+      const replyTitle = document.createElement("strong");
+      replyTitle.style.color = "#d62839";
+      replyTitle.textContent = "RENCY INSON MICHEL : ";
+      const replyText = document.createElement("span");
+      replyText.style.whiteSpace = "pre-wrap";
+      replyText.textContent = reply.message || "";
+      replyBox.append(replyTitle, replyText);
+      replyList.appendChild(replyBox);
+    });
+
+    const replyForm = document.createElement("form");
+    replyForm.style.cssText = "display:grid;gap:8px;background:#f8faff;padding:12px;border-radius:10px";
+    const replyLabel = document.createElement("label");
+    replyLabel.textContent = "Répondre publiquement sous ce message — RENCY INSON MICHEL";
+    const replyInput = document.createElement("textarea");
+    replyInput.rows = 2;
+    replyInput.maxLength = 1000;
+    replyInput.required = true;
+    replyInput.placeholder = "Écrivez votre réponse…";
+    replyInput.style.cssText = "width:100%;padding:11px;border:1px solid #d6deea;border-radius:9px;font:inherit;resize:vertical";
+    const replyButton = document.createElement("button");
+    replyButton.type = "submit";
+    replyButton.className = "btn btn-blue";
+    replyButton.textContent = "Répondre sous ce message";
+    replyForm.append(replyLabel, replyInput, replyButton);
+    replyForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const replyMessage = replyInput.value.trim();
+      if (replyMessage.length < 2) return;
+      replyButton.disabled = true;
+      replyButton.textContent = "Publication…";
+      const { data: insertedReply, error: replyError } = await supabase.from("chat_replies")
+        .insert({ chat_message_id: row.id, name: "RENCY INSON MICHEL", message: replyMessage })
+        .select("id,chat_message_id,name,message,created_at").single();
+      replyButton.disabled = false;
+      replyButton.textContent = "Répondre sous ce message";
+      if (replyError) {
+        setChatAdminStatus("Réponse non publiée : " + replyError.message + " — vérifiez les règles SQL.", "error");
+        return;
+      }
+      const replyBox = document.createElement("div");
+      replyBox.style.cssText = "background:#f5f7fb;border-radius:9px;padding:10px;font-size:13px";
+      const replyTitle = document.createElement("strong");
+      replyTitle.style.color = "#d62839";
+      replyTitle.textContent = "RENCY INSON MICHEL : ";
+      const replyText = document.createElement("span");
+      replyText.style.whiteSpace = "pre-wrap";
+      replyText.textContent = insertedReply.message;
+      replyBox.append(replyTitle, replyText);
+      replyList.appendChild(replyBox);
+      replyInput.value = "";
+      setChatAdminStatus("Votre réponse a été publiée sous le message.", "success");
+    });
+
+    card.append(heading, body, replyList, replyForm, actions);
     chatAdminList.appendChild(card);
   });
   setChatAdminStatus(data.length + " message(s) chargé(s).", "success");

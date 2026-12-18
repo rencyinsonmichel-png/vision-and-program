@@ -315,8 +315,35 @@
       date.textContent = parsedDate && !Number.isNaN(parsedDate.getTime())
         ? parsedDate.toLocaleString("fr-FR") : "";
       item.append(author, message, date);
+      const repliesBox = document.createElement("div");
+      repliesBox.className = "chat-replies";
+      repliesBox.dataset.repliesFor = row.id;
+      repliesBox.style.cssText = "display:grid;gap:7px;margin:10px 0 2px 18px;padding-left:12px;border-left:3px solid #d62839";
+      item.appendChild(repliesBox);
       chatMessages.appendChild(item);
       chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function renderChatReply(reply) {
+      if (!reply || !reply.id || !reply.chat_message_id) return;
+      const parent = chatMessages.querySelector('[data-chat-id="' + reply.chat_message_id + '"]');
+      if (!parent) return;
+      const box = parent.querySelector('[data-replies-for="' + reply.chat_message_id + '"]');
+      if (!box || box.querySelector('[data-reply-id="' + reply.id + '"]')) return;
+      const item = document.createElement("div");
+      item.dataset.replyId = reply.id;
+      item.style.cssText = "background:#fff;border:1px solid #f1d5d9;border-radius:10px;padding:10px 12px;font-size:14px";
+      const author = document.createElement("strong");
+      author.textContent = "RENCY INSON MICHEL : ";
+      author.style.color = "#c9273a";
+      const text = document.createElement("span");
+      text.textContent = reply.message || "";
+      const date = document.createElement("small");
+      date.style.cssText = "display:block;opacity:.6;margin-top:4px";
+      const parsed = reply.created_at ? new Date(reply.created_at) : null;
+      date.textContent = parsed && !Number.isNaN(parsed.getTime()) ? parsed.toLocaleString("fr-FR") : "";
+      item.append(author, text, date);
+      box.appendChild(item);
     }
 
     async function connectPublicChat(db) {
@@ -336,6 +363,15 @@
           chatMessages.appendChild(empty);
         } else {
           data.forEach(renderChatMessage);
+          const ids = data.map(row => row.id);
+          if (ids.length) {
+            const { data: replies, error: repliesError } = await db.from("chat_replies")
+              .select("id,chat_message_id,name,message,created_at")
+              .in("chat_message_id", ids)
+              .order("created_at", { ascending: true });
+            if (repliesError) throw repliesError;
+            (replies || []).forEach(renderChatReply);
+          }
         }
         setChatStatus("Chat connecté. Les messages sont partagés avec les visiteurs.");
 
@@ -371,6 +407,8 @@
         db.channel("public-chat-messages")
           .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages" },
             (payload) => renderChatMessage(payload.new))
+          .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_replies" },
+            (payload) => renderChatReply(payload.new))
           .on("postgres_changes", { event: "DELETE", schema: "public", table: "chat_messages" },
             (payload) => {
               const deletedId = payload.old?.id;
