@@ -79,6 +79,7 @@ footer{padding:20px 4px;color:var(--muted);font-size:12px;text-align:center}
       <a href="#slogans"><span>✦</span>Gestion des slogans</a>
       <a href="#photos"><span>▧</span>Publier des photos</a>
       <a href="#videos"><span>▶</span>Vidéos YouTube</a>
+      <a href="#chatModeration"><span>☷</span>Modération du chat</a>
     </nav>
     <div class="sidebar-bottom">Panneau de gestion du site<br>Couleurs officielles : bleu, rouge et blanc.</div>
   </aside>
@@ -130,6 +131,13 @@ footer{padding:20px 4px;color:var(--muted);font-size:12px;text-align:center}
       <div class="actions"><button id="upload" class="btn btn-red">Publier les photos</button></div>
       <p class="help">Le stockage Supabase doit contenir un bucket nommé <b>site-gallery</b> et les règles d’accès nécessaires.</p>
     </section>
+    <section class="section" id="chatModeration">
+      <div class="section-head"><div><h2>Modération du chat</h2><p>Consultez les messages publiés et supprimez ceux qui contiennent des propos haineux, des insultes, des menaces ou du contenu inapproprié. Cette fonction est réservée à l’administrateur.</p></div></div>
+      <div class="actions"><button type="button" id="reloadChatMessages" class="btn btn-light">Actualiser les messages</button></div>
+      <div id="chatAdminStatus" class="notice" style="margin-top:16px">Chargement des messages…</div>
+      <div id="chatAdminList" style="display:grid;gap:12px"></div>
+    </section>
+
     <section class="section" id="videos">
       <div class="section-head"><div><h2>Ajouter une vidéo YouTube</h2><p>Collez le lien public de la vidéo à afficher sur le site.</p></div></div>
       <div class="form-grid">
@@ -185,7 +193,7 @@ try {
   supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const { data, error } = await supabase.auth.getSession();
   if (error) throw error;
-  if (data.session) { showApp(data.session.user); await loadContent(); await loadSlogans(); }
+  if (data.session) { showApp(data.session.user); await loadContent(); await loadSlogans(); await loadChatMessages(); }
   else showStatus(loginStatus, "Configuration chargée. Connectez-vous avec votre compte administrateur.", "success");
 } catch (error) {
   showLogin(friendlyError(error), "error");
@@ -203,6 +211,7 @@ $("login").addEventListener("click", async () => {
     showApp(data.user);
     await loadContent();
     await loadSlogans();
+    await loadChatMessages();
     showStatus(appStatus, "Connexion réussie. Votre session est active.", "success");
     $("password").value = "";
   } catch (error) {
@@ -373,6 +382,75 @@ $("addSlogan").addEventListener("click", async () => {
 
 $("reloadSlogans").addEventListener("click", loadSlogans);
 
+
+// Modération des messages du chat : suppression réservée à la session administrateur.
+const chatAdminList = $("chatAdminList");
+const chatAdminStatus = $("chatAdminStatus");
+function setChatAdminStatus(message, type="") {
+  chatAdminStatus.textContent = message;
+  chatAdminStatus.className = "notice" + (type ? " " + type : "");
+}
+
+async function loadChatMessages() {
+  if (!supabase || !chatAdminList) return;
+  setChatAdminStatus("Chargement des messages du chat…");
+  chatAdminList.innerHTML = "";
+  const { data, error } = await supabase.from("chat_messages")
+    .select("id,name,message,created_at")
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (error) {
+    setChatAdminStatus("Impossible de charger les messages : " + error.message, "error");
+    return;
+  }
+  if (!data || data.length === 0) {
+    setChatAdminStatus("Aucun message à modérer.", "success");
+    return;
+  }
+  data.forEach(row => {
+    const card = document.createElement("article");
+    card.style.cssText = "border:1px solid #e5eaf2;border-radius:13px;padding:14px;background:#fff;display:grid;gap:9px";
+    const heading = document.createElement("div");
+    heading.style.cssText = "display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center";
+    const author = document.createElement("strong");
+    author.style.color = "#092b62";
+    author.textContent = row.name || "Visiteur";
+    const date = document.createElement("small");
+    date.style.color = "#697586";
+    const parsed = row.created_at ? new Date(row.created_at) : null;
+    date.textContent = parsed && !Number.isNaN(parsed.getTime()) ? parsed.toLocaleString("fr-FR") : "";
+    heading.append(author, date);
+    const body = document.createElement("p");
+    body.style.cssText = "margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55";
+    body.textContent = row.message || "";
+    const actions = document.createElement("div");
+    actions.style.cssText = "display:flex;justify-content:flex-end";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn btn-red";
+    remove.textContent = "Supprimer ce message";
+    remove.addEventListener("click", async () => {
+      if (!confirm("Voulez-vous vraiment supprimer ce message du chat public ? Cette action est irréversible.")) return;
+      remove.disabled = true;
+      remove.textContent = "Suppression…";
+      const { error: deleteError } = await supabase.from("chat_messages").delete().eq("id", row.id);
+      if (deleteError) {
+        remove.disabled = false;
+        remove.textContent = "Supprimer ce message";
+        setChatAdminStatus("Suppression impossible : " + deleteError.message + " — vérifiez la politique SQL de suppression.", "error");
+        return;
+      }
+      card.remove();
+      setChatAdminStatus("Message supprimé du chat.", "success");
+      if (!chatAdminList.children.length) setChatAdminStatus("Aucun message à modérer.", "success");
+    });
+    actions.appendChild(remove);
+    card.append(heading, body, actions);
+    chatAdminList.appendChild(card);
+  });
+  setChatAdminStatus(data.length + " message(s) chargé(s).", "success");
+}
+$("reloadChatMessages").addEventListener("click", loadChatMessages);
 
 $("addVideo").addEventListener("click", async () => {
   let id = "";
